@@ -17,7 +17,7 @@ python3 scripts/refresh_rates.py        # dry-run
 python3 scripts/refresh_rates.py --write
 ```
 
-The weekly GitHub Action opens a pull request with refreshed public quotes. Western Union, Ria, MoneyGram, Wave, Zobo, and Taptap Send can stay on the last verified snapshot when their public pages do not return a usable quote.
+A GitHub Action runs every 3 hours, validates public quotes, and opens a data-only pull request. Failed or implausible fetches keep the previous timestamp and mark stale data. GitHub Pages publishes from `main`, so a validated data pull request still has to be merged before the live site changes. Western Union, Remitly, Ria, MoneyGram, Wave, Zobo, and Taptap Send can stay on the last verified snapshot when their public pages do not return a usable quote.
 
 The site describes these figures as regularly updated provider rates, with methodology. They are not a guaranteed live checkout price.
 

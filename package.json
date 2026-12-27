@@ -3,7 +3,7 @@
   "private": true,
   "description": "SovereignSene remittance calculator for EUR and USD to Senegal",
   "scripts": {
-    "test": "node --test tests/calculator.test.js",
+    "test": "node --test tests/calculator.test.js && python3 tests/test_refresh.py",
     "refresh": "python3 scripts/refresh_rates.py"
   }
 }

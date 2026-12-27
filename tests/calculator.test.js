@@ -19,8 +19,10 @@ function byId(rows, id) {
 describe('verification metadata', () => {
   it('uses the 27 Dec 2026 verification date', () => {
     assert.equal(data.verifiedAt, '2026-12-27');
-    assert.equal(data.verifiedAtLabel.fr, '27 Déc 2026');
-    assert.equal(data.verifiedAtLabel.en, 'Dec 27, 2026');
+    assert.equal(data.checkedAt, '2026-12-27T23:44:01Z');
+    assert.equal(data.verifiedAtLabel.fr, '27 Déc 2026, 18:44 ET');
+    assert.equal(data.verifiedAtLabel.en, 'Dec 27, 2026, 6:44 PM ET');
+    assert.equal(data.stale, false);
   });
 
   it('supports only EUR and USD corridors', () => {
@@ -33,9 +35,9 @@ describe('USD $500 standard quotes, mobile money, bank pay-in', () => {
 
   it('matches verified recipient amounts', () => {
     assert.equal(byId(rows, 'wu').receive, 303455);
-    assert.equal(byId(rows, 'remitly').receive, 301765);
+    assert.equal(byId(rows, 'remitly').receive, 303175);
     assert.equal(byId(rows, 'lemfi').receive, 300250);
-    assert.equal(byId(rows, 'sendwave').receive, 296995);
+    assert.equal(byId(rows, 'sendwave').receive, 297455);
   });
 
   it('adds Sendwave standard fee on top', () => {
@@ -46,7 +48,7 @@ describe('USD $500 standard quotes, mobile money, bank pay-in', () => {
   });
 
   it('keeps Remitly welcome rate out of standard ranking', () => {
-    assert.equal(byId(rows, 'remitly').receive, 301765);
+    assert.equal(byId(rows, 'remitly').receive, 303175);
     assert.notEqual(byId(rows, 'remitly').receive, 316090);
   });
 
@@ -62,9 +64,9 @@ describe('USD $100 standard quotes', () => {
   const rows = rank('USD', 100, 'mobile', 'bank');
   it('matches verified recipient amounts', () => {
     assert.equal(byId(rows, 'wu').receive, 60695);
-    assert.equal(byId(rows, 'remitly').receive, 60353);
+    assert.equal(byId(rows, 'remitly').receive, 60635);
     assert.equal(byId(rows, 'lemfi').receive, 60050);
-    assert.equal(byId(rows, 'sendwave').receive, 59400);
+    assert.equal(byId(rows, 'sendwave').receive, 59495);
   });
 });
 
@@ -201,12 +203,14 @@ describe('site copy constraints', () => {
     assert.match(html, /id="sukukModal"/);
     assert.match(html, /C'est quoi, un Sukuk/);
     assert.match(html, /C'est quoi Yobal/);
+    assert.match(html, /Arrête de financer les yachts/);
+    assert.match(html, /Le paradoxe PI-SPI/);
   });
   it('does not expose internal scrape or file details in visitor copy', () => {
     const publicText = html + '\n' + JSON.stringify(data.unverified) + '\n' + (app.match(/footerManual: '[^']+'/g) || []).join('\n') + '\n' + (app.match(/unverifiedLead: '[^']+'/g) || []).join('\n');
     assert.equal(/Cloudflare|captcha|autorisation|authorization error|data\/providers\.json|sans montant inventé|no invented amount/i.test(publicText), false);
   });
   it('shows the accurate verification date', () => {
-    assert.match(html, /27 Déc 2026|Dec 27, 2026|verifiedAt/);
+    assert.match(html, /27 Déc 2026, 18:44 ET|Dec 27, 2026, 6:44 PM ET|checkedAt/);
   });
 });

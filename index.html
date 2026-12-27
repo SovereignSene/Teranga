@@ -275,8 +275,8 @@
     <p><strong><span id="wuLostAmount">—</span> FCFA</strong> <span id="wuOutcome" data-i18n="spreadLead">d'écart entre le meilleur et le moins bon devis vérifié, pour ce mode de réception.</span></p>
   </section>
 
-  <div class="card" style="margin-top: 24px;">
-    <h3 style="margin-top: 0; color: var(--ink); font-size: 18px; font-weight: 800; font-family:'Archivo Black',sans-serif; text-transform: uppercase;" data-i18n="alertTitle">Alerte frais</h3>
+  <div class="card" style="margin-top: 24px; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); padding: 20px; background: #fff;">
+    <h3 style="margin-top: 0; color: var(--ink); font-size: 18px; font-weight: 800; font-family:'Archivo Black',sans-serif; text-transform: uppercase;" data-i18n="alertTitle">Arrête de financer les yachts.</h3>
     <p style="color: var(--grey); font-size: 14px; margin-bottom: 16px; font-weight: 500;" data-i18n="alertBody">Laisse ton email et ton WhatsApp. On te prévient quand un devis vérifié bouge. Zéro spam.</p>
     <form id="feeAlertForm" onsubmit="submitFeeAlert(event)">
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
@@ -295,7 +295,7 @@
 
   <section class="card" style="margin-top:24px; border: 2px solid var(--red); box-shadow: 4px 4px 0 var(--red); padding: 20px; background: #fff; position: relative;">
     <p class="micro" style="color: var(--red); font-weight: bold; margin-bottom: 8px;">PI-SPI</p>
-    <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 10px;" data-i18n="pispiTitle">Retrait après réception</h3>
+    <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 10px;" data-i18n="pispiTitle">Le paradoxe PI-SPI</h3>
     <p style="font-size: 14px; line-height: 1.5; color: var(--ink); margin-bottom: 12px;" data-i18n="pispiLead">
       Simulation pour un transfert reçu via PI-SPI, puis retiré en espèces.
     </p>
@@ -327,7 +327,8 @@
     <p class="micro" style="margin-bottom:8px" data-i18n="step3">03 · Qui verse le plus</p>
     <div id="cards">Chargement…</div>
     <p class="micro" style="margin-top:8px; color:var(--grey);" data-i18n="method">Méthodologie : taux prestataires mis à jour régulièrement.</p>
-    <p id="verifiedDate" style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 27 Déc 2026</p>
+    <p id="verifiedDate" style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 27 Déc 2026, 18:44 ET</p>
+    <p id="staleNotice" class="op-note" style="text-align:right;margin-top:4px"></p>
   </section>
 
   <section>

@@ -46,7 +46,7 @@
       gold: 'CALC OR',
       cny: 'COMMERCE CNY',
       sukuk: 'SUKUK',
-      pispiTitle: 'Retrait après réception',
+      pispiTitle: 'Le paradoxe PI-SPI',
       pispiLead: 'Simulation pour un transfert reçu via PI-SPI, puis retiré en espèces.',
       pispiAmount: 'Montant reçu via PI-SPI (FCFA) :',
       pispiFeeTrans: 'Frais de transfert (0,8%)',
@@ -89,7 +89,9 @@
       faq2q: 'Puis-je envoyer en dollars ou en euros ?',
       faq2a: 'Oui. Les corridors pris en charge sont USD et EUR vers le Sénégal. Le dollar bouge chaque jour ; l\'euro reste ancré à 655,957 FCFA.',
       faq3q: 'D\'où sortent vos chiffres ?',
-      faq3a: 'Des devis publics des opérateurs, contrôlés le 27 Déc 2026 pour 100 et 500. Ce sont des taux prestataires mis à jour régulièrement, avec méthodologie — pas un prix live garanti. Vérifie toujours le dernier écran chez l\'opérateur.',
+      faq3a: 'Des devis publics des opérateurs, contrôlés le 27 Déc 2026 à 18:44 ET pour 100 et 500. Ce sont des taux prestataires mis à jour régulièrement, avec méthodologie — pas un prix live garanti. Vérifie toujours le dernier écran chez l\'opérateur.',
+      staleNotice: 'Certains devis n\'ont pas pu être actualisés. L\'heure de la dernière vérification réussie est conservée, et ces prestataires sont marqués comme non actualisés.',
+      staleTag: 'Non actualisé',
       faq4q: 'Les offres de bienvenue sont-elles dans le classement ?',
       faq4a: 'Non. Remitly bienvenue, frais d\'accueil Sendwave, premier transfert Orange Money et bonus LemFi Cash restent dans un bloc séparé.',
       faq5q: 'Le taux va changer demain ?',
@@ -98,7 +100,7 @@
       footer: 'Taux prestataires mis à jour régulièrement, avec méthodologie. Ce ne sont pas des conseils financiers.',
       footerManual: 'taux mis à jour régulièrement',
       pollQ: 'Ton plus gros problème avec les envois d\'argent ?',
-      alertTitle: 'Alerte frais',
+      alertTitle: 'Arrête de financer les yachts.',
       alertBody: 'Laisse ton email et ton WhatsApp. On te prévient quand un devis vérifié bouge. Zéro spam.',
       alertBtn: 'Recevoir les alertes',
       alertOk: 'C\'est bon. Tu es inscrit.',
@@ -142,7 +144,7 @@
       gold: 'GOLD CALC',
       cny: 'CNY TRADE',
       sukuk: 'SUKUK',
-      pispiTitle: 'Cash-out after receipt',
+      pispiTitle: 'The PI-SPI paradox',
       pispiLead: 'Simulation for a transfer received via PI-SPI, then withdrawn as cash.',
       pispiAmount: 'Amount received via PI-SPI (FCFA):',
       pispiFeeTrans: 'Transfer fee (0.8%)',
@@ -185,7 +187,9 @@
       faq2q: 'Can I send dollars or euros?',
       faq2a: 'Yes. Supported corridors are USD and EUR to Senegal. The dollar moves every day; the euro stays pegged at 655.957 FCFA.',
       faq3q: 'Where do the figures come from?',
-      faq3a: 'From the providers\' public quotes, checked on Dec 27, 2026 for 100 and 500. These are regularly updated provider rates, with methodology — not a guaranteed live price. Always confirm the last screen with the provider.',
+      faq3a: 'From the providers\' public quotes, checked on Dec 27, 2026 at 6:44 PM ET for 100 and 500. These are regularly updated provider rates, with methodology — not a guaranteed live price. Always confirm the last screen with the provider.',
+      staleNotice: 'Some quotes could not be refreshed. The last successful check time is kept, and those providers are marked as not refreshed.',
+      staleTag: 'Not refreshed',
       faq4q: 'Are welcome offers in the ranking?',
       faq4a: 'No. Remitly welcome rate, Sendwave intro fee waiver, Orange Money first transfer, and LemFi Cash stay in a separate block.',
       faq5q: 'Will the rate change tomorrow?',
@@ -194,7 +198,7 @@
       footer: 'Regularly updated provider rates, with methodology. Not financial advice.',
       footerManual: 'rates updated regularly',
       pollQ: 'What is your biggest problem with sending money?',
-      alertTitle: 'Fee alert',
+      alertTitle: 'Stop funding the yachts.',
       alertBody: 'Leave your email and WhatsApp. We ping you when a verified quote moves. No spam.',
       alertBtn: 'Get alerts',
       alertOk: 'You are on the list.',
@@ -354,10 +358,12 @@
     var cta = q.dataOnly || !q.url ? '<p class="op-note" style="margin-top:11px">' + t('dataOnly') + '</p>'
       : '<a class="cta" href="' + q.url + '" target="_blank" rel="noopener">' + t('sendCta') + '</a>';
     var estimateTag = q.estimated ? ' · ' + t('estimate') : '';
+    var provider = (data.providers || []).find(function (p) { return p.id === q.id; });
+    var staleTag = (data.stale || (provider && provider.stale)) ? ' · ' + t('staleTag') : '';
     return '<div class="' + cls + '">'
       + '<div class="op-top">'
       + '<span class="op-logo" style="background:' + q.color + ';color:' + q.textColor + '">' + q.mark + '</span>'
-      + '<div><div class="op-name">' + q.name + '</div><div class="op-note">' + feeText(q) + estimateTag + '</div></div>'
+      + '<div><div class="op-name">' + q.name + '</div><div class="op-note">' + feeText(q) + estimateTag + staleTag + '</div></div>'
       + tag
       + '</div>'
       + '<div class="op-fcfa">' + fmt(q.receive) + ' <span style="font-size:13px">FCFA</span>' + (q.estimated ? ' <span style="font-size:12px">' + t('estimate') + '</span>' : '') + '</div>'
@@ -375,7 +381,8 @@
       ? t('rateFixed')
       : t('rateUsd') + ' ' + unit.toFixed(2) + ' FCFA · ' + t('mid');
     $('liveFcfaEquiv').textContent = '≈ ' + fmt(mid) + ' FCFA';
-    $('verifiedDate').textContent = t('verifiedOn') + ' ' + data.verifiedAtLabel[lang];
+    $('verifiedDate').textContent = t('verifiedOn') + ' ' + (data.checkedAtLabel || data.verifiedAtLabel)[lang];
+    if ($('staleNotice')) $('staleNotice').textContent = data.stale ? t('staleNotice') : '';
     $('faqRateAnswer').textContent = corridor === 'EUR' ? t('faq5aEur') : t('faq5aUsd');
 
     if (mode === 'recv') {
