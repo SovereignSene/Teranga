@@ -106,6 +106,7 @@ footer a{text-decoration:underline}
 
 @media (min-width:560px){
   .nav-corridors{grid-template-columns:1fr 1fr}
+  .nav-corridors a:last-child{grid-column:1 / -1}
   .cta-row{flex-direction:row}
   .cta-primary,.cta-secondary{flex:1}
 }

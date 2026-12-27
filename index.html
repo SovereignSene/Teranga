@@ -311,7 +311,7 @@
           <span id="pispiFeeTrans">- 800 FCFA</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-          <span>Taxe mobile money (0% — abrogée)</span>
+          <span>Taxe mobile money client (0%)</span>
           <span id="pispiFeeTax">- 0 FCFA</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
@@ -331,7 +331,7 @@
     </div>
     
     <p style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 700;">
-      Taxe mobile money de 0,5% abrogée (décret du 19 nov. 2026) : le simulateur applique 0%. Restent les frais de transfert et le retrait cash. Exigeons la transparence.
+      Taxe client de 0,5% sur les transferts abrogée par le Décret n° 2026-2416 (19 nov. 2026, LFR 2026). Le simulateur applique 0% de taxe mobile money côté client. Restent les frais de transfert et le retrait cash.
     </p>
   </section>
 
@@ -339,7 +339,7 @@
     <p class="micro" style="margin-bottom:8px">03 · Qui mange le moins</p>
     <div id="cards">Chargement…</div>
     <p class="micro" style="margin-top:8px; color:var(--grey);">Méthodologie : Frais fixes + marge de change estimée. Sources : sites officiels.</p>
-    <p style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 28 Oct 2026</p>
+    <p style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 26 Déc 2026</p>
   </section>
 
   <section class="sov" id="sovSection">
@@ -450,8 +450,8 @@
       <div class="a">Parce que Wave applique souvent des frais nuls ou très réduits sur les petits montants, contrairement aux opérateurs traditionnels qui facturent des frais fixes élevés.</div>
     </details>
     <details>
-      <summary>Puis-je envoyer en dollars ou en livres ?</summary>
-      <div class="a">Oui. Sélectionnez le corridor US ou UK en haut de la page. Le taux de change fluctue tous les jours sur ces devises.</div>
+      <summary>Puis-je envoyer en dollars ?</summary>
+      <div class="a">Oui. Sélectionnez le corridor US en haut de la page. Le taux de change fluctue tous les jours sur cette devise.</div>
     </details>
     <details>
       <summary>C'est quoi, un Sukuk ?</summary>
@@ -476,7 +476,6 @@
     <a href="https://sovereignsene.github.io/Teranga/usa-senegal/">USA → Senegal · USD to FCFA <span>→</span></a>
     <a href="https://sovereignsene.github.io/Teranga/france-senegal/">France → Sénégal · EUR vers FCFA <span>→</span></a>
     <a href="https://sovereignsene.github.io/Teranga/italie-senegal/">Italie → Sénégal · EUR vers FCFA <span>→</span></a>
-    <a href="https://sovereignsene.github.io/Teranga/uk-senegal/">UK → Senegal · GBP to FCFA <span>→</span></a>
   </section>
 
   <!-- Affiliate disclosure: paste immediately above <footer> -->
@@ -495,7 +494,7 @@
 <script>
 var $ = function(id){ return document.getElementById(id); };
 var PEG = 655.957;
-var R = { USD:1.085, CAD:1.565, GBP:0.845, CNY:7.85 };
+var R = { USD:1.085, CAD:1.565, CNY:7.85 };
 var corridor = 'FR';
 var amount = 100;
 var mode = 'send';
@@ -719,7 +718,7 @@ async function loadRates(){
   try {
     var res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json', {cache:'no-store'});
     var d = await res.json();
-    R.USD = d.eur.usd; R.CAD = d.eur.cad; R.GBP = d.eur.gbp || R.GBP; R.CNY = d.eur.cny || R.CNY;
+    R.USD = d.eur.usd; R.CAD = d.eur.cad; R.CNY = d.eur.cny || R.CNY;
     if (d.eur.xau){ goldGram = (1/d.eur.xau) * PEG / 31.1035; goldCalc(); }
     lastSync = Date.now();
     render(); syncLabel();
@@ -889,7 +888,7 @@ function calcPiSpi() {
     // 0.8% Transfer Fee
     transferFee = amount * 0.008; 
     
-    // 0.5% mobile-money tax repealed (decree of 19 Nov 2026) — 0%
+    // Customer 0.5% transfer tax repealed by Décret n° 2026-2416 (19 Nov 2026, LFR 2026) — 0%
     tax = 0; 
     
     // 1% Withdrawal Fee (capped at 5,000 FCFA)
