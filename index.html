@@ -4,10 +4,10 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SovereignSene — Le taux est fixe. Les frais sont du vol.</title>
-<meta name="description" content="Compare Wave, Orange Money, LemFi et Western Union en 2 secondes. Le taux XOF est fixe — seules les marges bougent."/>
+<meta name="description" content="Compare les envois EUR et USD vers le Sénégal. Classement par FCFA net reçu. Taux prestataires mis à jour régulièrement, avec méthodologie."/>
 <link rel="canonical" href="https://sovereignsene.github.io/Teranga/"/>
 <meta property="og:title" content="SovereignSene — Le taux est fixe. Les frais sont du vol."/>
-<meta property="og:description" content="Comparateur de frais d'envoi vers le Sénégal. Zéro blabla, juste les vrais chiffres."/>
+<meta property="og:description" content="Comparateur d'envoi vers le Sénégal. FCFA net reçu, frais et modes de réception."/>
 <meta property="og:type" content="website"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -37,9 +37,13 @@
   .micro{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
   .display{font-family:'Archivo Black',sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
 
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;border-bottom:3px solid var(--ink)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;border-bottom:3px solid var(--ink);gap:8px}
   .wordmark{font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:6px}
   .wordmark i{width:10px;height:10px;background:var(--green);display:inline-block}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .lang{display:flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+  .lang button{border:none;background:#fff;padding:5px 8px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;cursor:pointer}
+  .lang button.active{background:var(--ink);color:var(--paper)}
   .liveflag{display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em}
   .dot{width:9px;height:9px;border-radius:50%;background:var(--acid);animation:pulse 1.2s ease-out infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
@@ -57,11 +61,8 @@
   .card{background:#fff;border:2px solid var(--ink);border-radius:4px;box-shadow:var(--shadow);padding:16px}
 
   .chips-container { position: relative; }
-  .chips-container::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 50px; background: linear-gradient(to right, transparent, var(--paper) 80%); pointer-events: none; }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 40px 8px 2px; scrollbar-width: none; scroll-behavior: smooth; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; flex-wrap: wrap; padding: 4px 2px 8px; scrollbar-width: none; scroll-behavior: smooth; }
   .chips::-webkit-scrollbar{display:none}
-  .scroll-hint { position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: var(--ink); color: var(--paper); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 16px; padding: 6px 10px; border: 2px solid var(--ink); box-shadow: -3px 3px 0 var(--acid); pointer-events: none; z-index: 2; animation: pulseRight 1.5s infinite; transition: opacity 0.2s ease; }
-  @keyframes pulseRight { 0%, 100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(4px); } }
   .chip{flex-shrink:0;border:2px solid var(--ink);background:#fff;border-radius:4px;padding:7px 12px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;transition:transform .1s}
   .chip:active{transform:translate(2px,2px)}
   .chip.active{background:var(--ink);color:var(--paper)}
@@ -70,12 +71,12 @@
   .seg{display:flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:16px}
   .seg button{flex:1;padding:9px 0;border:none;background:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;cursor:pointer;color:var(--grey)}
   .seg button.active{background:var(--green);color:#fff}
-  
+
   .amount-big{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:6px 0 4px}
   .amount-big input{width:130px;font-family:'Space Mono',monospace;font-size:34px;font-weight:700;border:none;border-bottom:3px solid var(--ink);background:transparent;color:var(--ink);outline:none;text-align:center;padding:0}
   .amount-big span{font-family:'Archivo Black',sans-serif;font-size:22px}
-  .xof-equivalent{text-align:center;font-family:'Space Mono',monospace;font-size:14px;color:var(--green);font-weight:700;margin-bottom:14px}
-  
+  .fcfa-equivalent{text-align:center;font-family:'Space Mono',monospace;font-size:14px;color:var(--green);font-weight:700;margin-bottom:14px}
+
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:4px;background:linear-gradient(to right,var(--green) var(--fill,9%),#d8d2c4 var(--fill,9%));outline:none;cursor:pointer;border:2px solid var(--ink)}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:4px;background:var(--acid);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:grab;margin-top:-2px}
   input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:4px;background:var(--acid);border:3px solid var(--ink);cursor:grab}
@@ -84,9 +85,11 @@
   .quick button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   .rateline{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:2px dashed var(--ink);gap:8px;flex-wrap:wrap}
   #liveRate{font-family:'Space Mono',monospace;font-size:12px;font-weight:700}
-  
-  .xof-rev input{width:100%;padding:11px;border:2px solid var(--ink);border-radius:4px;font-family:'Space Mono',monospace;font-size:15px;background:#fff;outline:none;margin-top:4px}
-  .xof-rev p.out{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:10px}
+  .method-row{margin-top:12px}
+  .method-row .micro{display:block;margin-bottom:6px}
+
+  .fcfa-rev input{width:100%;padding:11px;border:2px solid var(--ink);border-radius:4px;font-family:'Space Mono',monospace;font-size:15px;background:#fff;outline:none;margin-top:4px}
+  .fcfa-rev p.out{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:10px}
 
   .wu{background:var(--ink);border:2px solid var(--red);border-left:10px solid var(--red);border-radius:4px;box-shadow:var(--shadow);padding:18px;color:#fff;position:relative}
   .wu .micro{color:#e8907f}
@@ -97,6 +100,7 @@
   .op{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:14px;margin-bottom:12px;position:relative}
   .op.best{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--acid)}
   .op.worst{border-style:dashed}
+  .op.unverified{border-style:dashed;background:#f7f3ea}
   .op-top{display:flex;align-items:center;gap:10px}
   .op-logo{width:38px;height:38px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;border:2px solid var(--ink);flex-shrink:0}
   .op.best .op-logo{border-color:var(--paper)}
@@ -106,8 +110,8 @@
   .tag{margin-left:auto;font-family:'Space Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:4px 8px;border-radius:4px;white-space:nowrap}
   .tag-best{background:#052e16;color:#fff;border:2px solid var(--acid)}
   .tag-worst{background:#fff;color:var(--red);border:2px dashed var(--red)}
-  .op-xof{font-family:'Space Mono',monospace;font-size:27px;font-weight:700;margin-top:10px;letter-spacing:-.02em}
-  .op.best .op-xof{color:var(--acid)}
+  .op-fcfa{font-family:'Space Mono',monospace;font-size:27px;font-weight:700;margin-top:10px;letter-spacing:-.02em}
+  .op.best .op-fcfa{color:var(--acid)}
   .op-feebar{height:7px;background:rgba(120,120,110,.25);border-radius:4px;overflow:hidden;margin-top:9px;border:1px solid rgba(0,0,0,.15)}
   .op-fill{height:100%;border-radius:4px}
   .op-fee{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10.5px;margin-top:7px;color:var(--grey)}
@@ -122,11 +126,6 @@
   .sov .micro{color:var(--acid)}
   .sov-num{font-family:'Space Mono',monospace;font-size:clamp(2rem,9vw,2.8rem);font-weight:700;color:var(--acid);letter-spacing:-.03em;margin-top:8px}
   .sov p{font-size:14px;line-height:1.5;margin-top:8px;color:#cfd6cc}
-  .sov .impact{color:var(--gold);font-weight:700}
-  .sov .sukuk-line{margin-top:14px;padding-top:12px;border-top:2px dashed #3a453b;font-size:13.5px}
-  .sov .sukuk-line b{color:var(--acid)}
-  .sov a{display:inline-block;margin-top:10px;background:var(--acid);color:var(--ink);padding:9px 16px;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none;border:2px solid var(--acid)}
-  .sov a:active{transform:translate(1px,1px)}
 
   .chartbox svg{width:100%;height:auto;display:block}
   .chart-meta{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10.5px;color:var(--grey);margin-top:8px}
@@ -136,16 +135,8 @@
 
   .poll-btn{width:100%;text-align:left;padding:11px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:500;margin-bottom:8px;box-shadow:3px 3px 0 var(--ink)}
   .poll-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-  .poll-btn.voted{background:var(--green);color:#fff}
-  .poll-btn:disabled{opacity:.45;cursor:default}
   .pbar{height:10px;background:#e4ddcd;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin:4px 0 12px}
   .pfill{height:100%;background:var(--green)}
-
-  .yobal{background:#111827;color:#fff;padding:22px;border-radius:4px;margin-top:32px;text-align:center;border:2px solid var(--ink);box-shadow:var(--shadow)}
-  .yobal h3{font-size:19px;font-weight:700;color:#10b981;font-family:'Space Grotesk',sans-serif}
-  .yobal p{font-size:14px;margin:10px 0 16px;color:#9ca3af;line-height:1.5}
-  .yobal a{display:inline-block;background:#10b981;color:#111827;padding:12px 24px;text-decoration:none;font-weight:700;border-radius:4px;border:2px solid #10b981;font-family:'Space Grotesk',sans-serif}
-  .yobal a:active{transform:translate(1px,1px)}
 
   .consulat{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:13px 16px;text-decoration:none;box-shadow:var(--shadow)}
   .consulat p{font-size:13.5px;font-weight:700}
@@ -162,10 +153,10 @@
   footer{margin-top:36px;border-top:3px solid var(--ink);padding-top:16px}
   footer .sig{font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase}
   footer p{font-size:11.5px;color:var(--grey);margin-top:8px;line-height:1.5;font-family:'Space Mono',monospace}
-  
+
   .op-top>div{flex:1;min-width:0}
   .op-note{overflow-wrap:anywhere}
-  .op-xof,.sov-num,#xofOut,#liveRate{overflow-wrap:anywhere}
+  .op-fcfa,.sov-num,#fcfaOut,#liveRate{overflow-wrap:anywhere}
   .op-fee{flex-wrap:wrap;gap:4px}
   .chart-meta{flex-wrap:wrap;gap:4px 8px}
   .wu p{overflow-wrap:anywhere}
@@ -173,18 +164,24 @@
     .op-top{flex-wrap:wrap;row-gap:8px}
     .tag{width:100%;text-align:center;margin:2px 0 0}
     .op-name{font-size:14px}
-    .op-xof{font-size:23px}
+    .op-fcfa{font-size:23px}
+    .liveflag{display:none}
   }
-  
+
   .modal-bg{position:fixed;inset:0;background:rgba(18,22,15,.65);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:14px}
   .modal-bg.open{display:flex}
   .modal{background:var(--paper);border:3px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--ink);width:100%;max-width:420px;max-height:86vh;overflow-y:auto;padding:22px 20px 20px;position:relative;animation:mpop .18s ease-out}
   @keyframes mpop{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
   .modal-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid var(--ink);background:var(--red);color:#fff;font-size:22px;font-weight:700;border-radius:4px;cursor:pointer;line-height:1;font-family:'Space Mono',monospace;box-shadow:2px 2px 0 var(--ink)}
-  .modal-x:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
   .modal h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:19px;margin:2px 52px 4px 0}
   @media (min-width:480px){.modal-bg{align-items:center}}
   .hidden{display:none!important;}
+  .gold{background:var(--ink);color:#fff;border-radius:4px;padding:14px}
+  .karats{display:flex;gap:8px;margin-bottom:12px}
+  .karats button{flex:1;border:2px solid #fff;background:transparent;color:#fff;padding:7px;font-family:'Space Mono',monospace;font-size:11px;cursor:pointer}
+  .karats button.active{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+  .gold input{width:90px;padding:8px;border:2px solid #fff;background:transparent;color:#fff;font-family:'Space Mono',monospace}
+  .gres{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--acid);margin-top:12px}
 </style>
 </head>
 <body>
@@ -192,37 +189,39 @@
 
   <div class="topbar">
     <a class="wordmark" href="./">SOVEREIGNSENE<i></i></a>
-    <span class="liveflag"><span class="dot"></span> DIRECT</span>
-  </div>
-
-  <header style="margin-top:22px">
-    <span class="micro">Comparateur souverain · Dakar ⇄ diaspora</span>
-    <div class="badge-halal">✓ CONFORME AUX PRINCIPES HALAL</div>
-    <h1 class="display">Le taux est fixe.<br/><span class="marker">Les frais sont du vol.</span></h1>
-    <p class="sub">Compare les frais de transfert en 2 secondes et investis le reste dans des actifs 100% Halal au Sénégal.</p>
-  </header>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>WAVE — 0€ JUSQU'À 100€</span><span>WU — ÉCART VS MARCHÉ</span><span>OR 24K — CALCULETTE EN BAS</span><span>655,957 — LE CHIFFRE QUI NE BOUGE JAMAIS</span><span>SUKUK TERANGA — BIENTÔT</span>
-      <span>WAVE — 0€ JUSQU'À 100€</span><span>WU — ÉCART VS MARCHÉ</span><span>OR 24K — CALCULETTE EN BAS</span><span>655,957 — LE CHIFFRE QUI NE BOUGE JAMAIS</span><span>SUKUK TERANGA — BIENTÔT</span>
+    <div class="top-actions">
+      <div class="lang">
+        <button id="langFr" class="active" onclick="setLang('fr')">FR</button>
+        <button id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+      <span class="liveflag"><span class="dot"></span> <span data-i18n="liveflag">TAUX PRESTATAIRES</span></span>
     </div>
   </div>
 
+  <header style="margin-top:22px">
+    <span class="micro" data-i18n="kicker">Comparateur · Dakar ⇄ diaspora</span>
+    <div class="badge-halal" data-i18n="halal">✓ CONFORME AUX PRINCIPES HALAL</div>
+    <h1 class="display"><span data-i18n="h1a">Le taux est fixe.</span><br/><span class="marker" data-i18n="h1b">Les frais sont du vol.</span></h1>
+    <p class="sub" data-i18n="sub">Compare ce que ta famille reçoit en FCFA, et ce que tu paies au total. EUR et USD vers le Sénégal.</p>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
   <section>
-    <p class="micro" style="margin-bottom:8px">01 · Ton corridor</p>
+    <p class="micro" style="margin-bottom:8px" data-i18n="step1">01 · Ton corridor</p>
     <div class="chips-container">
       <div class="chips" id="chips"></div>
-      <div class="scroll-hint" id="scrollHint">→</div>
     </div>
   </section>
 
   <section>
-    <p class="micro" style="margin-bottom:8px">02 · Combien</p>
+    <p class="micro" style="margin-bottom:8px" data-i18n="step2">02 · Combien</p>
     <div class="card">
       <div class="seg">
-        <button id="segSend" class="active" onclick="setMode('send')">J'ENVOIE</button>
-        <button id="segRecv" onclick="setMode('recv')">IL REÇOIT</button>
+        <button id="segSend" class="active" onclick="setMode('send')" data-i18n="send">J'ENVOIE</button>
+        <button id="segRecv" onclick="setMode('recv')" data-i18n="recv">IL REÇOIT</button>
       </div>
 
       <div id="panelSend">
@@ -230,144 +229,133 @@
           <span id="curSym">€</span>
           <input id="amountInput" type="number" value="100" min="10" max="1000" oninput="setAmount(this.value)"/>
         </div>
-        <div class="xof-equivalent" id="liveXofEquiv">≈ 65 595 XOF</div>
+        <div class="fcfa-equivalent" id="liveFcfaEquiv">≈ 65 596 FCFA</div>
         <input id="slider" type="range" min="10" max="1000" step="10" value="100" oninput="setAmount(this.value)"/>
         <div class="quick" id="quick"></div>
       </div>
 
-      <div id="panelRecv" class="xof-rev hidden">
-        <p style="font-size:13px;color:var(--grey)">Montant en FCFA que ta famille doit toucher :</p>
-        <input id="xofTarget" type="number" inputmode="numeric" placeholder="Ex: 100 000" min="1000" step="1000" oninput="render()"/>
-        <p class="out" id="xofOut">—</p>
+      <div id="panelRecv" class="fcfa-rev hidden">
+        <p style="font-size:13px;color:var(--grey)" data-i18n="recvHelp">Montant en FCFA que ta famille doit toucher :</p>
+        <input id="fcfaTarget" type="number" inputmode="numeric" placeholder="Ex: 100 000" min="1000" step="1000" oninput="render()"/>
+        <p class="out" id="fcfaOut">—</p>
+      </div>
+
+      <div class="method-row">
+        <span class="micro" data-i18n="payout">Réception</span>
+        <div class="chips" id="payoutChips"></div>
+      </div>
+      <div class="method-row">
+        <span class="micro" data-i18n="payment">Paiement</span>
+        <div class="chips" id="paymentChips"></div>
       </div>
 
       <div class="rateline">
         <span id="liveRate">—</span>
-        <span class="micro" id="lastSync" style="color:var(--grey)">maj: —</span>
+        <span class="micro" id="lastSync" style="color:var(--grey)">—</span>
       </div>
     </div>
   </section>
 
   <section class="wu" style="margin-top:22px">
-    <span class="stamp">SIGNALEMENT</span>
-    <p class="micro">⚠ Frais réels constatés</p>
-    <p><strong><span id="wuLostAmount">18 695</span> FCFA perdus sur un seul transfert.</strong> <span id="wuOutcome">C'est un mois de lait pour ta famille.</span> Arrête de payer des frais cachés.</p>
+    <span class="stamp" data-i18n="spreadTitle">ÉCART VÉRIFIÉ</span>
+    <p class="micro">FCFA</p>
+    <p><strong><span id="wuLostAmount">—</span> FCFA</strong> <span id="wuOutcome" data-i18n="spreadLead">d'écart entre le meilleur et le moins bon devis vérifié, pour ce mode de réception.</span></p>
   </section>
 
-  <div class="card" style="margin-top: 24px; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); padding: 20px; background: #fff;">
-    <h3 style="margin-top: 0; color: var(--ink); font-size: 18px; font-weight: 800; font-family:'Archivo Black',sans-serif; text-transform: uppercase;">Arrête de financer les yachts.</h3>
-    <p style="color: var(--grey); font-size: 14px; margin-bottom: 16px; font-weight: 500;">Laisse ton email et ton WhatsApp. On t'alerte dès que le taux est au plus haut ou qu'un opérateur baisse ses frais. Zéro spam.</p>
-    
+  <div class="card" style="margin-top: 24px;">
+    <h3 style="margin-top: 0; color: var(--ink); font-size: 18px; font-weight: 800; font-family:'Archivo Black',sans-serif; text-transform: uppercase;" data-i18n="alertTitle">Alerte frais</h3>
+    <p style="color: var(--grey); font-size: 14px; margin-bottom: 16px; font-weight: 500;" data-i18n="alertBody">Laisse ton email et ton WhatsApp. On te prévient quand un devis vérifié bouge. Zéro spam.</p>
     <form id="feeAlertForm" onsubmit="submitFeeAlert(event)">
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
       <input type="hidden" name="lang" value="fr">
-      
-      <input type="email" name="email" placeholder="Ton email (ex: nom@email.com)" required style="width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 4px; font-family:'Space Mono',monospace; font-size: 14px; margin-bottom: 8px; outline: none;">
-      <input id="waitlistPhone" type="tel" name="whatsapp" placeholder="Ton WhatsApp (ex: +33 6 12 34 56 78)" required style="width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 4px; font-family:'Space Mono',monospace; font-size: 14px; margin-bottom: 12px; outline: none;">
-      
+      <input type="email" name="email" placeholder="email" required style="width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 4px; font-family:'Space Mono',monospace; font-size: 14px; margin-bottom: 8px; outline: none;">
+      <input id="waitlistPhone" type="tel" name="whatsapp" placeholder="+33 6 12 34 56 78" required style="width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 4px; font-family:'Space Mono',monospace; font-size: 14px; margin-bottom: 12px; outline: none;">
       <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--grey); margin-bottom: 16px; cursor: pointer; line-height: 1.4;">
         <input type="checkbox" name="consent" value="yes" required style="margin-top: 2px; accent-color: var(--green);">
-        <span>Oui, je veux recevoir les alertes taux & frais sur WhatsApp. Pas de spam.</span>
+        <span data-i18n="consent">Oui, je veux recevoir les alertes taux & frais sur WhatsApp. Pas de spam.</span>
       </label>
-      
-      <button type="submit" id="feeAlertBtn" style="width: 100%; background: var(--deep); color: #fff; padding: 14px; border: 2px solid var(--ink); border-radius: 4px; font-family:'Space Grotesk',sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0 var(--ink); transition: transform 0.1s;">Rejoindre le réseau</button>
+      <button type="submit" id="feeAlertBtn" data-i18n="alertBtn" style="width: 100%; background: var(--deep); color: #fff; padding: 14px; border: 2px solid var(--ink); border-radius: 4px; font-family:'Space Grotesk',sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0 var(--ink);">Recevoir les alertes</button>
     </form>
-    <p id="feeAlertOk" style="display: none; color: var(--green); font-weight: 800; font-size: 14px; margin-top: 12px; text-transform: uppercase;">✓ C'est bon. T'es dans le réseau.</p>
-    <p id="feeAlertErr" style="display: none; color: var(--red); font-weight: 800; font-size: 14px; margin-top: 12px; text-transform: uppercase;">Erreur de connexion. Réessaie.</p>
+    <p id="feeAlertOk" data-i18n="alertOk" style="display: none; color: var(--green); font-weight: 800; font-size: 14px; margin-top: 12px; text-transform: uppercase;">C'est bon. Tu es inscrit.</p>
+    <p id="feeAlertErr" data-i18n="alertErr" style="display: none; color: var(--red); font-weight: 800; font-size: 14px; margin-top: 12px; text-transform: uppercase;">Erreur de connexion. Réessaie.</p>
   </div>
 
-  <!-- ══ PI-SPI PARADOX & CALCULATOR ══ -->
   <section class="card" style="margin-top:24px; border: 2px solid var(--red); box-shadow: 4px 4px 0 var(--red); padding: 20px; background: #fff; position: relative;">
-    <button onclick="this.parentElement.style.display='none'" style="position:absolute; top:10px; right:10px; background:var(--ink); color:#fff; border:none; padding:4px 8px; cursor:pointer; font-weight:bold;">X</button>
-    <p class="micro" style="color: var(--red); font-weight: bold; margin-bottom: 8px;">⚡ ALERTE SOUVERAINETÉ FINANCIÈRE</p>
-    <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 10px;">Le paradoxe PI-SPI</h3>
-    
-    <p style="font-size: 14px; line-height: 1.5; color: var(--ink); margin-bottom: 12px;">
-      Simulation exacte pour un transfert reçu d'une banque via PI-SPI, puis retiré en espèces.
+    <p class="micro" style="color: var(--red); font-weight: bold; margin-bottom: 8px;">PI-SPI</p>
+    <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 10px;" data-i18n="pispiTitle">Retrait après réception</h3>
+    <p style="font-size: 14px; line-height: 1.5; color: var(--ink); margin-bottom: 12px;" data-i18n="pispiLead">
+      Simulation pour un transfert reçu via PI-SPI, puis retiré en espèces.
     </p>
-    
     <div style="background: var(--paper); padding: 12px; border: 2px solid var(--ink); margin-bottom: 16px;">
-      <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">Montant reçu via PI-SPI (FCFA) :</label>
+      <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;" data-i18n="pispiAmount">Montant reçu via PI-SPI (FCFA) :</label>
       <input id="pispiInput" type="number" value="100000" min="1000" step="1000" oninput="calcPiSpi()" style="width: 100%; padding: 10px; border: 2px solid var(--ink); font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; outline: none;">
-      
       <div style="font-size: 11px; color: var(--ink); margin-top: 12px; line-height: 1.4;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-          <span>Frais de transfert (0,8%)</span>
+          <span data-i18n="pispiFeeTrans">Frais de transfert (0,8%)</span>
           <span id="pispiFeeTrans">- 800 FCFA</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-          <span>Taxe TTA (0,5%, max 2k)</span>
-          <span id="pispiFeeTax">- 500 FCFA</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-          <span>Frais de retrait cash (1%, max 5k)</span>
+          <span data-i18n="pispiFeeCash">Frais de retrait cash (1%, max 5k)</span>
           <span id="pispiFeeWithdraw">- 1 000 FCFA</span>
         </div>
       </div>
-
       <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 10px; color: var(--red); font-weight: 700; border-top: 1px solid var(--ink); padding-top: 8px;">
-        <span>Total des frais cachés</span>
-        <span id="pispiFees">- 2 300 FCFA</span>
+        <span data-i18n="pispiTotal">Total des frais</span>
+        <span id="pispiFees">- 1 800 FCFA</span>
       </div>
       <div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px; font-weight: 800;">
-        <span>Reçu réellement :</span>
-        <span id="pispiNet">97 700 FCFA</span>
+        <span data-i18n="pispiNet">Reçu réellement :</span>
+        <span id="pispiNet">98 200 FCFA</span>
       </div>
     </div>
-    
-    <p style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 700;">
-      "Vive le retour au Moyen Âge" comme dit le tweet. Ils te taxent sur l'origine invisible de ton argent. Exigeons la transparence.
-    </p>
   </section>
 
   <section>
-    <p class="micro" style="margin-bottom:8px">03 · Qui mange le moins</p>
+    <p class="micro" style="margin-bottom:8px" data-i18n="step3">03 · Qui verse le plus</p>
     <div id="cards">Chargement…</div>
-    <p class="micro" style="margin-top:8px; color:var(--grey);">Méthodologie : Frais fixes + marge de change estimée. Sources : sites officiels.</p>
-    <p style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 28 Oct 2026</p>
+    <p class="micro" style="margin-top:8px; color:var(--grey);" data-i18n="method">Méthodologie : taux prestataires mis à jour régulièrement.</p>
+    <p id="verifiedDate" style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 27 Déc 2026</p>
+  </section>
+
+  <section>
+    <p class="micro" style="margin-bottom:8px" data-i18n="promoTitle">Offres premier transfert</p>
+    <p class="op-note" style="margin-bottom:10px" data-i18n="promoLead">Séparées du tarif standard. Un nouveau client seulement, souvent une fois.</p>
+    <div id="promoCards"></div>
+  </section>
+
+  <section>
+    <p class="micro" style="margin-bottom:8px" data-i18n="unverifiedTitle">Prestataires non vérifiés</p>
+    <p class="op-note" style="margin-bottom:10px" data-i18n="unverifiedLead">Ces prestataires restent visibles, sans montant inventé et hors classement.</p>
+    <div id="unverifiedCards"></div>
   </section>
 
   <section class="sov" id="sovSection">
-    <p class="micro">04 · Ta contribution souveraine</p>
+    <p class="micro">04 · Écart sur cet envoi</p>
     <div class="sov-num" id="sovNum">—</div>
     <p id="sovText">—</p>
-    <p class="sukuk-line">Et si tu gardais ça ? <b>Les Sukuk SovereignSene arrivent</b> : ton épargne adossée à des actifs réels au Sénégal. Zéro riba, dëgg-dëgg.</p>
-    <a href="#" onclick="openModal('sukukModal');return false;">Être prévenu →</a>
   </section>
 
-  <section id="chartWrap">
-    <p class="micro" style="margin-bottom:8px">05 · Le taux en direct</p>
-    <div style="display:flex;gap:8px;margin-bottom:8px">
-      <button class="chip rng active" data-r="7d" onclick="setRange('7d')">7 JOURS</button>
-    </div>
+  <section id="chartWrap" class="hidden">
+    <p class="micro" style="margin-bottom:8px">05 · Marché USD · 7 jours</p>
     <div class="card chartbox">
       <svg id="spark" viewBox="0 0 320 96" preserveAspectRatio="none" role="img" aria-label="courbe 7 jours"></svg>
       <div class="chart-meta"><span id="chMin">—</span><span id="chNow">—</span><span id="chMax">—</span></div>
     </div>
   </section>
 
-  <section id="fixedWrap" class="hidden">
+  <section id="fixedWrap">
     <p class="micro" style="margin-bottom:8px">05 · Le taux</p>
     <div class="fixedbox">
-      <p class="micro" style="color:var(--acid)">✓ Taux fixe · ancrage CFA</p>
-      <div class="big">655,957 XOF/€</div>
-      <p>Ancré à l'Euro depuis 1999 (655,957 XOF). Le taux officiel ne bouge pas, seuls les frais des opérateurs changent.</p>
-    </div>
-  </section>
-
-  <section id="cnyWrap" class="hidden">
-    <p class="micro" style="margin-bottom:8px">05 · Mode commerce · Guangzhou · Yiwu</p>
-    <div class="fixedbox">
-      <p class="micro" style="color:var(--acid)">🇨🇳 Combien coûte ta commande en XOF ?</p>
-      <div class="big" id="cnyBig">—</div>
-      <p>Ton fournisseur veut des CNY. Entre le montant en haut, SovereignSene te donne le coût réel et le meilleur canal pour payer — sans te faire border par le changeur du marché.</p>
+      <p class="micro" style="color:var(--acid)">Taux fixe · ancrage FCFA</p>
+      <div class="big">655,957 FCFA/€</div>
+      <p>Ancré à l'euro depuis 1999 (655,957 FCFA). Le taux officiel ne bouge pas ; les taux et frais des opérateurs, si.</p>
     </div>
   </section>
 
   <section>
     <p class="micro" style="margin-bottom:8px">06 · Voix de la diaspora</p>
     <div class="card">
-      <p style="font-weight:700;font-size:14.5px;margin-bottom:12px">Ton plus gros problème avec les envois d'argent ?</p>
+      <p style="font-weight:700;font-size:14.5px;margin-bottom:12px" data-i18n="pollQ">Ton plus gros problème avec les envois d'argent ?</p>
       <div id="pollOpts"></div>
       <div id="pollRes" class="hidden"></div>
     </div>
@@ -384,8 +372,8 @@
   <div class="modal-bg" id="goldModal" onclick="if(event.target===this)closeModal('goldModal')">
     <div class="modal">
       <button class="modal-x" onclick="closeModal('goldModal')" aria-label="Fermer">×</button>
-      <p class="micro">🥇 Or · bijoux sénégalais · prix en direct</p>
-      <h3>La calculette or</h3>
+      <p class="micro" data-i18n="goldHint">Or · bijoux sénégalais · prix indicatif</p>
+      <h3 data-i18n="goldTitle">La calculette or</h3>
       <div class="gold" style="margin-top:14px">
         <div class="karats">
           <button id="k18" class="active" onclick="setKarat(18)">18k · 75%</button>
@@ -393,535 +381,48 @@
           <button id="k24" onclick="setKarat(24)">24k · pur</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-size:12px;color:rgba(255,255,255,.6)">Poids</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.6)" data-i18n="weight">Poids</span>
           <input id="goldGrams" type="number" inputmode="numeric" value="10" min="1" max="1000" oninput="goldCalc()"/>
-          <span style="font-size:12px;color:rgba(255,255,255,.6)">grammes</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.6)" data-i18n="grams">grammes</span>
         </div>
         <div class="gres" id="goldRes">—</div>
         <p class="mono" id="goldSub" style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px">—</p>
-        <p class="mono" style="font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.3);margin-top:12px">TABASKI · MARIAGE · ÉPARGNE · BIJOUX DAKAR</p>
       </div>
     </div>
-  </div>
-
-  <div class="modal-bg" id="sukukModal" onclick="if(event.target===this)closeModal('sukukModal')">
-    <div class="modal">
-      <button class="modal-x" onclick="closeModal('sukukModal')" aria-label="Fermer">×</button>
-      <p class="micro">Zéro riba · adossé à des actifs réels</p>
-      <h3>Sukuk SovereignSene</h3>
-      <div class="body">Ton épargne, adossée à des actifs réels au Sénégal — énergie solaire, commerce de quartier. Pas d'intérêt (riba) : tu touches une part du <b>vrai profit</b> que l'actif génère. Si l'actif ne gagne rien, tu ne gagnes rien. Dëgg-dëgg, pas de promesse magique.</div>
-      <p class="micro" style="margin-top:16px">Être prévenu au lancement</p>
-      <form id="waitlistFormModal" onsubmit="submitFeeAlert(event, 'Modal')" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-        <input id="waitlistPhoneModal" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ex: +33 6 12 34 56 78" required style="flex:1;padding:12px;border:2px solid var(--ink);border-radius:4px;min-width:180px;font-family:'Space Mono',monospace;font-size:14px;background:#fff">
-        <input type="hidden" name="email" value="modal@sovereignsene.com">
-        <input type="hidden" name="lang" value="fr">
-        <input type="hidden" name="consent" value="yes">
-        <button type="submit" style="background:var(--deep);color:#fff;padding:12px 20px;border:2px solid var(--ink);border-radius:4px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif">Rejoindre</button>
-      </form>
-      <p id="waitlistOkModal" style="display:none;color:var(--green);font-size:13px;font-weight:700;margin:10px 0 0">✓ Inscrit. On te prévient sur WhatsApp au lancement.</p>
-    </div>
-  </div>
-
-  <div class="yobal">
-    <h3 style="margin-top: 0; font-size: 20px; font-weight: bold; color: #10b981;">Tu envoies de l'argent pour une boutique ?</h3>
-    <p style="font-size: 14px; margin-bottom: 16px; color: #9ca3af;">Arrête de payer les intermédiaires de Tilène. Découvre le réseau <strong>Yobal</strong> : approvisionnement direct usine et énergie solaire pour les boutiques de quartier à Dakar.</p>
-    <a href="https://wa.me/221770000000">Découvrir Yobal sur WhatsApp</a>
   </div>
 
   <section>
     <p class="micro" style="margin-bottom:8px">07 · Questions directes</p>
     <details>
-      <summary>Pourquoi Wave est souvent moins cher ?</summary>
-      <div class="a">Parce que Wave applique souvent des frais nuls ou très réduits sur les petits montants, contrairement aux opérateurs traditionnels qui facturent des frais fixes élevés.</div>
+      <summary data-i18n="faq1q">Pourquoi le mode de réception change le classement ?</summary>
+      <div class="a" data-i18n="faq1a">Western Union n'applique pas le même taux au mobile money, au cash et à la banque.</div>
     </details>
     <details>
-      <summary>Puis-je envoyer en dollars ou en livres ?</summary>
-      <div class="a">Oui. Sélectionnez le corridor US ou UK en haut de la page. Le taux de change fluctue tous les jours sur ces devises.</div>
+      <summary data-i18n="faq2q">Puis-je envoyer en dollars ou en euros ?</summary>
+      <div class="a" data-i18n="faq2a">Oui. Les corridors pris en charge sont USD et EUR vers le Sénégal.</div>
     </details>
     <details>
-      <summary>C'est quoi, un Sukuk ?</summary>
-      <div class="a">Un Sukuk, c'est un titre d'investissement halal : pas d'intérêt (riba), pas de dette. Ton argent est adossé à un actif réel (solaire, commerce, logement) et tu touches une part du profit que cet actif génère. Si l'actif ne gagne rien, tu ne gagnes rien. Dëgg-dëgg, pas de promesse magique.</div>
+      <summary data-i18n="faq3q">D'où sortent vos chiffres ?</summary>
+      <div class="a" data-i18n="faq3a">Des devis publics des opérateurs, contrôlés le 27 Déc 2026.</div>
     </details>
     <details>
-      <summary>D'où sortent vos chiffres ?</summary>
-      <div class="a">Des grilles tarifaires publiées des opérateurs et du taux de change public (BCE/jsdelivr, mis à jour quotidiennement). Les montants affichés sont des estimations avant validation chez l'opérateur — l'arnaque classique se cache souvent dans le taux appliqué au dernier écran.</div>
+      <summary data-i18n="faq4q">Les offres de bienvenue sont-elles dans le classement ?</summary>
+      <div class="a" data-i18n="faq4a">Non. Elles restent dans un bloc séparé.</div>
     </details>
     <details>
-      <summary>Le taux va changer demain ?</summary>
+      <summary data-i18n="faq5q">Le taux va changer demain ?</summary>
       <div class="a" id="faqRateAnswer"></div>
-    </details>
-    <details>
-      <summary>C'est quoi Yobal ?</summary>
-      <div class="a">Le business physique de l'équipe à Dakar : des boxes solaires pour les boutiques de quartier et de l'approvisionnement direct usine. Moins d'intermédiaires = moins de frais = plus de marge pour la boutique. C'est aussi ça, la souveraineté.</div>
     </details>
   </section>
 
   <footer>
     <p class="sig">SovereignSene — fait main, entre Dakar & Paris.</p>
-    <p>Zéro template. Zéro promesse en l'air. Frais : structures publiées des opérateurs — ce ne sont pas des conseils financiers.<br/>© <span id="yr"></span> SovereignSene · taux mis à jour manuellement</p>
+    <p><span data-i18n="footer">Taux prestataires mis à jour régulièrement, avec méthodologie. Ce ne sont pas des conseils financiers.</span><br/>© <span id="yr"></span> SovereignSene · <span data-i18n="footerManual">data/providers.json</span></p>
   </footer>
 
 </main>
 
-<script>
-var $ = function(id){ return document.getElementById(id); };
-var PEG = 655.957;
-var R = { USD:1.085, CAD:1.565, GBP:0.845, CNY:7.85 };
-var corridor = 'FR';
-var amount = 100;
-var mode = 'send';
-var lastSync = null;
-var goldGram = 0;
-
-var CORRIDORS = {
-  FR:{f:'🇫🇷→🇸🇳', l:'FR', sym:'€', eur:true,  k:'EUR'},
-  US:{f:'🇺🇸→🇸🇳', l:'US', sym:'$', eur:false, k:'USD'},
-  IT:{f:'🇮🇹→🇸🇳', l:'IT', sym:'€', eur:true,  k:'EUR'},
-  BE:{f:'🇧🇪→🇸🇳', l:'BE', sym:'€', eur:true,  k:'EUR'}
-};
-
-var PROVIDERS = [
-  { id:'wave',   n:'Wave',          m:'WA', c:'#1da9e1', tc:'#fff',
-    calc:function(a,r){ return Math.round((a - (a<=100 ? 0 : a*0.01)) * r); },
-    note:"0€ jusqu'à 100€ puis ~1%",
-    url:'https://www.wave.com/sn/' },
-  { id:'om',     n:'Orange Money',  m:'OM', c:'#ff7900', tc:'#fff',
-    calc:function(a,r){ return Math.round((a - Math.max(1.5, a*0.02)) * r * 0.995); },
-    note:'frais ~2% + marge',
-    url:'https://orange.sn/' },
-  { id:'lemfi',  n:'LemFi',         m:'LE', c:'#00b56a', tc:'#fff',
-    calc:function(a,r){ 
-      if (cor().eur) return Math.round((a - (1.99 + a*0.004)) * r * 0.997);
-      return Math.round((a * 589)); 
-    },
-    note:'$0 frais / Taux 589',
-    url:'https://lemfi.com/' },
-  { id:'zobo',   n:'Zobo',          m:'ZO', c:'#ff3366', tc:'#fff',
-    calc:function(a,r){ 
-      if (cor().eur) return Math.round((a - (1.99 + a*0.004)) * r * 0.997);
-      return Math.round((a * 588)); 
-    },
-    note:'$0 frais / Taux 588',
-    url:'https://zobo.money/' },
-  { id:'remitly',n:'Remitly',       m:'RE', c:'#2e3a8c', tc:'#fff',
-    calc:function(a,r){ 
-      if (cor().eur) return Math.round((a - (1.99 + a*0.004)) * r * 0.997);
-      return Math.round((a * 577)); 
-    },
-    note:'Taux 577',
-    url:'https://www.remitly.com/fr/fr' },
-  { id:'sendwave',n:'Sendwave',     m:'SW', c:'#00a4e4', tc:'#fff',
-    calc:function(a,r){ return Math.round((a * 585)); },
-    note:'Taux 585',
-    url:'https://www.sendwave.com/' },
-  { id:'ria',    n:'Ria',           m:'RI', c:'#e60000', tc:'#fff',
-    calc:function(a,r){ return Math.round((a * 575)); },
-    note:'Taux 575',
-    url:'https://www.riamoneytransfer.com/' },
-  { id:'moneygram',n:'MoneyGram',   m:'MG', c:'#e31837', tc:'#fff',
-    calc:function(a,r){ return Math.round((a * 572)); },
-    note:'Taux 572',
-    url:'https://www.moneygram.com/' },
-  { id:'wu',     n:'Western Union', m:'WU', c:'#ffcc00', tc:'#111',
-    calc:function(a,r){ 
-      if (cor().eur) return Math.round((a - 0.99) * r); 
-      return Math.round((a - 5.99) * 578.58); 
-    },
-    note:"Taux variable (USD)",
-    url:'https://www.westernunion.com/' }
-];
-
-var POLL = { fees:1847, rate:923, speed:634, trust:412, access:289 };
-var POLL_L = { fees:'💸 Frais trop élevés', rate:'📉 Mauvais taux', speed:'⏳ Délais trop longs', trust:'🔒 Manque de confiance', access:'📱 Accès difficile' };
-
-function fmt(n){ return Math.round(n).toLocaleString('fr-FR'); }
-function cor(){ return CORRIDORS[corridor]; }
-function rXof(){ return cor().eur ? PEG : PEG / (R[cor().k] || 1); }
-
-function buildChips(){
-  var html = '';
-  Object.keys(CORRIDORS).forEach(function(k){
-    html += '<button class="chip' + (k===corridor?' active':'') + '" data-id="'+k+'" onclick="setCorridor(\''+k+'\')">'+CORRIDORS[k].f+' '+CORRIDORS[k].l+'</button>';
-  });
-  html += '<button class="chip goldchip" onclick="openGold()">🥇 CALC OR</button>';
-  html += '<button class="chip sukuk" onclick="openModal(\'sukukModal\')">🕌 SUKUK</button>';
-  $('chips').innerHTML = html;
-}
-function setCorridor(k){
-  corridor = k;
-  document.querySelectorAll('#chips .chip').forEach(function(b){
-    b.classList.toggle('active', b.dataset.id === k);
-  });
-  $('curSym').textContent = cor().sym;
-  
-  // Dynamic Phone Placeholder
-  var placeholders = { FR: '+33 6 12 34 56 78', US: '+1 555 123 4567', IT: '+39 312 345 6789', BE: '+32 4 12 34 56 78' };
-  var phoneInput = $('waitlistPhone');
-  if(phoneInput) {
-      phoneInput.placeholder = placeholders[k] || '+221 77 000 00 00';
-  }
-
-  try { posthog.capture('corridor_change',{corridor:k}); } catch(e){}
-  render();
-  loadHistory();
-}
-
-function setMode(m){
-  mode = m;
-  $('segSend').classList.toggle('active', m==='send');
-  $('segRecv').classList.toggle('active', m==='recv');
-  $('panelSend').classList.toggle('hidden', m!=='send');
-  $('panelRecv').classList.toggle('hidden', m!=='recv');
-  render();
-}
-function setAmount(v){
-  v = Math.max(10, Math.min(1000, parseInt(v)||100));
-  amount = v;
-  $('amountInput').value = v;
-  $('slider').value = v;
-  $('slider').style.setProperty('--fill', ((v-10)/990*100)+'%');
-  render();
-}
-
-function render(){
-  var r = rXof();
-  var sym = cor().sym;
-  $('liveRate').textContent = cor().eur
-    ? '1 € = 655,957 XOF — fixe, toujours'
-    : '1 '+sym+' = '+r.toFixed(2)+' XOF';
-
-  // Update live XOF equivalent
-  var xofEquiv = Math.round(amount * r);
-  if($('liveXofEquiv')){
-    $('liveXofEquiv').textContent = '≈ ' + fmt(xofEquiv) + ' XOF';
-  }
-
-  // Update dynamic FAQ
-  var faqEl = $('faqRateAnswer');
-  if(faqEl) {
-    if (cor().eur) {
-      faqEl.innerHTML = "Non. Le FCFA est arrimé à l'euro à 655,957, fixe depuis 1999. Quand un opérateur te dit « le taux a bougé », c'est le taux <em>qu'il te donne</em> qui a bougé — pas le vrai. Le vrai ne bouge jamais.";
-    } else {
-      faqEl.innerHTML = "Oui. Sur le corridor USD, le taux de change fluctue tous les jours. C'est pour ça qu'il faut vérifier le montant exact en FCFA que ta famille reçoit aujourd'hui, car un opérateur peut profiter des variations pour cacher ses marges.";
-    }
-  }
-
-  if (mode === 'recv'){
-    var tgt = parseInt($('xofTarget').value)||0;
-    if (tgt > 0){
-      var rows0 = PROVIDERS.filter(function(p) { return !(p.id==='wave' && !cor().eur); }).map(function(p){ return {p:p, xof:p.calc(amount, r)}; }).sort(function(a,b){return b.xof-a.xof;});
-      var eff = rows0[0].xof / amount;
-      $('xofOut').textContent = 'Envoie ~'+sym+' '+fmt(Math.ceil(tgt/eff))+' via '+rows0[0].p.n+' pour que ça tombe juste.';
-    } else { $('xofOut').textContent = '—'; }
-  }
-
-  var activeProviders = PROVIDERS.filter(function(p) {
-    if (p.id === 'wave' && !cor().eur) return false;
-    if (p.id === 'sendwave' && cor().eur) return false;
-    if (p.id === 'ria' && cor().eur) return false;
-    if (p.id === 'moneygram' && cor().eur) return false;
-    return true;
-  });
-
-  var rows = activeProviders.map(function(p){ return {p:p, xof:p.calc(amount, r)}; })
-                      .sort(function(a,b){ return b.xof - a.xof; });
-  var best = rows[0], worst = rows[rows.length-1];
-  var hi = best.xof, lo = worst.xof;
-
-  $('cards').innerHTML = rows.map(function(row, i){
-    var eaten = Math.max(0, amount*r - row.xof);
-    var width = (hi===lo) ? 100 : Math.max(14, Math.round((row.xof - lo)/(hi - lo)*86) + 14);
-    var cls = i===0 ? 'op best' : (i===rows.length-1 ? 'op worst' : 'op');
-    var tag = i===0 ? '<span class="tag tag-best">LE MOINS CHER</span>'
-                    : (i===rows.length-1 ? '<span class="tag tag-worst">LE PLUS CHER</span>' : '');
-    var fill = i===0 ? 'var(--acid)' : (i===rows.length-1 ? 'var(--red)' : 'var(--green)');
-    return '<div class="'+cls+'">'
-      + '<div class="op-top">'
-      +   '<span class="op-logo" style="background:'+row.p.c+';color:'+row.p.tc+'">'+row.p.m+'</span>'
-      +   '<div><div class="op-name">'+row.p.n+'</div><div class="op-note">'+row.p.note+'</div></div>'
-      +   tag
-      + '</div>'
-      + '<div class="op-xof">'+fmt(row.xof)+' <span style="font-size:13px">XOF</span></div>'
-      + '<div class="op-feebar"><div class="op-fill" style="width:'+width+'%;background:'+fill+'"></div></div>'
-      + '<div class="op-fee"><span>'+sym+' '+fmt(amount)+' envoyés</span><span>écart vs taux du marché : <b>−'+fmt(eaten)+' FCFA</b></span></div>'
-      + '<a class="cta" href="'+row.p.url+'" target="_blank" rel="noopener">Envoyer →</a>'
-      + '</div>';
-  }).join('');
-
-  var saved = best.xof - worst.xof;
-  
-  $('wuLostAmount').textContent = fmt(saved);
-  var outcomeText = "";
-  if (saved < 5000) {
-      outcomeText = "C'est un carton de Nescafé pour ta famille.";
-  } else if (saved >= 5000 && saved < 12000) {
-      outcomeText = "C'est un sac de riz de 5kg pour ta famille.";
-  } else if (saved >= 12000 && saved < 25000) {
-      outcomeText = "C'est un mois de lait pour ta famille.";
-  } else if (saved >= 25000 && saved < 50000) {
-      outcomeText = "C'est une semaine de stock de boissons pour ta boutique.";
-  } else {
-      outcomeText = "C'est un mois de loyer pour ta famille.";
-  }
-  $('wuOutcome').textContent = outcomeText;
-
-  $('sovNum').textContent = fmt(saved)+' FCFA';
-  $('sovText').innerHTML = 'laissés sur la table sur ce seul envoi si tu prends <b style="color:#ff8a75">'+worst.p.n+'</b> au lieu de <b style="color:var(--acid)">'+best.p.n+'</b>.<br/>'
-    + '× 1 000 envois comme le tien : <b style="color:#fff">'+fmt(saved*1000)+' FCFA</b> restent au Sénégal. <span class="impact">≈ '+impact(saved)+'</span>';
-
-  if (cor().k === 'CNY'){
-    $('cnyBig').textContent = fmt(amount * r * 0.99)+' XOF';
-  }
-}
-
-function impact(xof){
-  var items = [
-    [200,'un pain tapalapa'],[600,'un thiéboudienne'],[1500,'un repas familial'],
-    [3500,'une semaine de pain'],[6000,'une ordonnance'],[18000,'un sac de riz 25kg'],
-    [30000,'une mensualité scolaire'],[60000,"une facture SENELEC"],[85000,'un billet Dakar-Ziguinchor'],[150000,'un mois de loyer']
-  ];
-  var best = items[0];
-  for (var i=0;i<items.length;i++){ if (xof >= items[i][0]) best = items[i]; else break; }
-  var q = Math.floor(xof/best[0]);
-  return q<=1 ? best[1] : q+'× '+best[1];
-}
-
-async function loadRates(){
-  try {
-    var res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json', {cache:'no-store'});
-    var d = await res.json();
-    R.USD = d.eur.usd; R.CAD = d.eur.cad; R.GBP = d.eur.gbp || R.GBP; R.CNY = d.eur.cny || R.CNY;
-    if (d.eur.xau){ goldGram = (1/d.eur.xau) * PEG / 31.1035; goldCalc(); }
-    lastSync = Date.now();
-    render(); syncLabel();
-  } catch(e){ }
-}
-function syncLabel(){
-  if (!lastSync) return;
-  var m = Math.round((Date.now()-lastSync)/60000);
-  $('lastSync').textContent = m<1 ? 'maj: à l\u2019instant' : 'maj: il y a '+m+' min';
-}
-
-var range = '7d';
-function setRange(r){
-  range = r;
-  document.querySelectorAll('.rng').forEach(function(b){ b.classList.toggle('active', b.dataset.r===r); });
-  loadHistory();
-}
-async function fetchDay(offset){
-  try {
-    var d = new Date(); d.setDate(d.getDate()-offset);
-    var res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@'+d.toISOString().slice(0,10)+'/v1/currencies/eur.json');
-    if (!res.ok) return null;
-    return await res.json();
-  } catch(e){ return null; }
-}
-async function loadHistory(){
-  var k = cor().k;
-  var showChart = !cor().eur; 
-  $('chartWrap').classList.toggle('hidden', !showChart);
-  $('fixedWrap').classList.toggle('hidden', !cor().eur);
-  $('cnyWrap').classList.toggle('hidden', !(k==='CNY'));
-  if (!showChart) return;
-  var kk = k.toLowerCase();
-  var live = PEG / (R[k] || 1);
-  drawSpark([live*0.998, live], k, 'live');
-  try {
-    var vals = [];
-    var prev = null;
-    for (var i=6;i>=1;i--){
-      var j = await fetchDay(i);
-      var v = (j && j.eur && j.eur[kk]) ? PEG/j.eur[kk] : null;
-      if (!v || !isFinite(v)) v = prev || live;
-      vals.push(v); prev = v;
-    }
-    vals.push(live);
-    drawSpark(vals, k, range);
-  } catch(e){ }
-}
-function drawSpark(vals, k, modeLbl){
-  var W=320, H=96, P=8;
-  var hi=Math.max.apply(null,vals), lo=Math.min.apply(null,vals);
-  function x(i){ return P + i/(vals.length-1)*(W-2*P); }
-  function y(v){ return H-P - ((v-lo)/(hi-lo||1))*(H-2*P); }
-  var pts = vals.map(function(v,i){ return x(i).toFixed(1)+','+y(v).toFixed(1); }).join(' ');
-  var now = vals[vals.length-1];
-  var iMin=0, iMax=0;
-  vals.forEach(function(v,i){ if(v<vals[iMin])iMin=i; if(v>vals[iMax])iMax=i; });
-  var grid = [0.25,0.5,0.75].map(function(f){
-    var gy=(H-P)-f*(H-2*P);
-    return '<line x1="'+P+'" y1="'+gy+'" x2="'+(W-P)+'" y2="'+gy+'" stroke="#12160f" stroke-width="0.6" stroke-dasharray="3,4" opacity="0.25"/>';
-  }).join('');
-  $('spark').innerHTML = grid
-    + '<line x1="'+P+'" y1="'+(H-P)+'" x2="'+(W-P)+'" y2="'+(H-P)+'" stroke="#12160f" stroke-width="2"/>'
-    + '<polyline points="'+pts+'" fill="none" stroke="#0d6e45" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
-    + '<circle cx="'+x(iMin)+'" cy="'+y(vals[iMin])+'" r="4" fill="#d43d2a" stroke="#12160f" stroke-width="2"/>'
-    + '<circle cx="'+x(iMax)+'" cy="'+y(vals[iMax])+'" r="4" fill="#f0c96a" stroke="#12160f" stroke-width="2"/>'
-    + '<circle cx="'+x(vals.length-1)+'" cy="'+y(now)+'" r="5" fill="#10b981" stroke="#12160f" stroke-width="2"/>';
-  $('chMin').textContent = 'min '+lo.toFixed(1);
-  $('chMax').textContent = 'max '+hi.toFixed(1);
-  $('chNow').textContent = '1 '+k+' = '+now.toFixed(1)+' XOF · 7j';
-}
-
-var karat = 18;
-function setKarat(k){
-  karat = k;
-  [18,22,24].forEach(function(kk){ $('k'+kk).classList.toggle('active', kk===k); });
-  goldCalc();
-}
-function goldCalc(){
-  if (!goldGram) return;
-  var g = parseFloat($('goldGrams').value)||10;
-  var purity = karat===18?0.75:(karat===22?0.916:1);
-  var xof = Math.round(g*goldGram*purity);
-  $('goldRes').textContent = fmt(xof)+' XOF';
-  $('goldSub').textContent = g+'g · '+karat+'k · ≈ €'+fmt(xof/PEG);
-}
-
-function openModal(id){ $(id).classList.add('open'); document.body.style.overflow='hidden'; }
-function closeModal(id){ $(id).classList.remove('open'); document.body.style.overflow=''; }
-function openGold(){ openModal('goldModal'); if(!goldGram) loadRates(); }
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape'){ document.querySelectorAll('.modal-bg.open').forEach(function(m){ closeModal(m.id); }); }
-});
-
-function buildPoll(){
-  var voted = null;
-  try { voted = sessionStorage.getItem('tg_vote'); } catch(e){}
-  if (voted) return showPoll(voted);
-  $('pollOpts').innerHTML = Object.keys(POLL).map(function(k){
-    return '<button class="poll-btn" data-key="'+k+'" onclick="vote(\''+k+'\')">'+POLL_L[k]+'</button>';
-  }).join('');
-}
-function vote(k){
-  POLL[k]++;
-  try { sessionStorage.setItem('tg_vote', k); } catch(e){}
-  try { posthog.capture('poll_vote',{choice:k}); } catch(e){}
-  showPoll(k);
-}
-function showPoll(voted){
-  $('pollOpts').classList.add('hidden');
-  var res = $('pollRes'); res.classList.remove('hidden');
-  var total = Object.keys(POLL).reduce(function(a,b){return a+POLL[b];},0);
-  res.innerHTML = Object.keys(POLL).sort(function(a,b){return POLL[b]-POLL[a];}).map(function(k){
-    var pct = Math.round(POLL[k]/total*100);
-    return '<div class="mono" style="font-size:11.5px;display:flex;justify-content:space-between;margin-bottom:4px;color:'+(k===voted?'var(--green)':'var(--ink)')+';font-weight:'+(k===voted?'700':'400')+'"><span>'+POLL_L[k]+'</span><span>'+pct+'%</span></div>'
-      + '<div class="pbar"><div class="pfill" style="width:'+pct+'%;background:'+(k===voted?'var(--green)':'#9aa79b')+'"></div></div>';
-  }).join('');
-}
-
-var FEE_ALERT_URL = 'https://script.google.com/macros/s/AKfycbwipiXPpoXNHE1ICDpXT8JBcQUdpNHdLhn50Nc34-vegkWv7aG6AYk2P_XEsxwp4-k/exec';
-
-function submitFeeAlert(e, sfx) {
-  if (e) e.preventDefault();
-  sfx = sfx || '';
-  var form = sfx === 'Modal' ? document.getElementById('waitlistFormModal') : document.getElementById('feeAlertForm');
-  var btn = sfx === 'Modal' ? form.querySelector('button') : document.getElementById('feeAlertBtn');
-  var okMsg = sfx === 'Modal' ? document.getElementById('waitlistOkModal') : document.getElementById('feeAlertOk');
-  var errMsg = sfx === 'Modal' ? null : document.getElementById('feeAlertErr');
-  
-  btn.disabled = true;
-  var originalText = btn.textContent;
-  btn.textContent = "Chargement...";
-  if (errMsg) errMsg.style.display = 'none';
-
-  var formData = new FormData(form);
-
-  fetch(FEE_ALERT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: new URLSearchParams(formData)
-  }).then(function() {
-    form.style.display = 'none';
-    okMsg.style.display = 'block';
-    try { posthog.capture('fee_alert_join', { source: sfx || 'inline' }); } catch(err){}
-  }).catch(function() {
-    if (errMsg) errMsg.style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = originalText;
-  });
-}
-
-function calcPiSpi() {
-  var input = document.getElementById('pispiInput');
-  var feesEl = document.getElementById('pispiFees');
-  var netEl = document.getElementById('pispiNet');
-  var feeTransEl = document.getElementById('pispiFeeTrans');
-  var feeTaxEl = document.getElementById('pispiFeeTax');
-  var feeWithdrawEl = document.getElementById('pispiFeeWithdraw');
-
-  if (!input || !feesEl || !netEl) return;
-
-  var amount = parseFloat(input.value) || 0;
-  var transferFee = 0, tax = 0, withdrawalFee = 0;
-  
-  // Free up to 8,000 FCFA
-  if (amount > 8000) {
-    // 0.8% Transfer Fee
-    transferFee = amount * 0.008; 
-    
-    // 0.5% TTA Tax (capped at 2,000 FCFA)
-    tax = Math.min(amount * 0.005, 2000); 
-    
-    // 1% Withdrawal Fee (capped at 5,000 FCFA)
-    withdrawalFee = Math.min(amount * 0.01, 5000); 
-  }
-  
-  var totalFees = transferFee + tax + withdrawalFee;
-  var netAmount = amount - totalFees;
-
-  if (feeTransEl) feeTransEl.textContent = "- " + Math.round(transferFee).toLocaleString('fr-FR') + " FCFA";
-  if (feeTaxEl) feeTaxEl.textContent = "- " + Math.round(tax).toLocaleString('fr-FR') + " FCFA";
-  if (feeWithdrawEl) feeWithdrawEl.textContent = "- " + Math.round(withdrawalFee).toLocaleString('fr-FR') + " FCFA";
-  
-  feesEl.textContent = "- " + Math.round(totalFees).toLocaleString('fr-FR') + " FCFA";
-  netEl.textContent = Math.round(netAmount).toLocaleString('fr-FR') + " FCFA";
-}
-
-function init(){
-  $('yr').textContent = new Date().getFullYear();
-  try {
-    var q = new URLSearchParams(location.search);
-    if (q.get('corridor') && CORRIDORS[q.get('corridor')]) corridor = q.get('corridor');
-    if (q.get('amount')) amount = Math.max(10, Math.min(1000, parseInt(q.get('amount'))||100));
-  } catch(e){}
-  buildChips();
-  $('curSym').textContent = cor().sym;
-  var quick = [50,100,200,500];
-  $('quick').innerHTML = quick.map(function(v){ return '<button onclick="setAmount('+v+')">'+cor().sym+' '+v+'</button>'; }).join('');
-  $('amountInput').value = amount;
-  $('slider').value = amount;
-  $('slider').style.setProperty('--fill', ((amount-10)/990*100)+'%');
-  buildPoll();
-  loadRates(); render(); loadHistory();
-  setInterval(loadRates, 5*60*1000);
-  setInterval(syncLabel, 60*1000);
-
-  // Initialize phone placeholder
-  setCorridor(corridor);
-
-  // Init PI-SPI calc
-  if(document.getElementById('pispiInput')) {
-    calcPiSpi();
-  }
-
-  var chipsEl = $('chips');
-  var hintEl = $('scrollHint');
-  if (chipsEl && hintEl) {
-    chipsEl.addEventListener('scroll', function() {
-      var maxScroll = chipsEl.scrollWidth - chipsEl.clientWidth;
-      if (chipsEl.scrollLeft >= maxScroll - 10) {
-        hintEl.style.opacity = '0';
-      } else {
-        hintEl.style.opacity = '1';
-      }
-    });
-    if (chipsEl.scrollWidth <= chipsEl.clientWidth) {
-      hintEl.style.opacity = '0';
-    }
-  }
-}
-init();
-</script>
+<script src="./js/calculator.js"></script>
+<script src="./js/app.js"></script>
 </body>
 </html>

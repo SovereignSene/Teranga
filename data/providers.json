@@ -1,0 +1,384 @@
+{
+  "verifiedAt": "2026-12-27",
+  "verifiedAtLabel": {
+    "fr": "27 Déc 2026",
+    "en": "Dec 27, 2026"
+  },
+  "methodology": {
+    "fr": "Taux prestataires mis à jour régulièrement, avec méthodologie. Les montants viennent des devis publics des opérateurs, pas d'un prix live garanti. Classement uniquement sur les devis vérifiés, hors offres premier transfert.",
+    "en": "Regularly updated provider rates, with methodology. Amounts come from the providers' public quotes, not a guaranteed live price. Ranking uses verified quotes only, excluding first-transfer offers."
+  },
+  "midMarket": {
+    "date": "2026-12-27",
+    "EUR": 655.957,
+    "USD": 611.59087106,
+    "source": "EUR peg 655.957 FCFA; USD cross 655.957 / EURUSD"
+  },
+  "corridors": {
+    "EUR": {
+      "id": "EUR",
+      "symbol": "€",
+      "label": { "fr": "EUR → Sénégal", "en": "EUR → Senegal" },
+      "defaultPayment": "debit",
+      "defaultPayout": "mobile",
+      "maxAmount": 1000,
+      "paymentMethods": ["debit", "bank"]
+    },
+    "USD": {
+      "id": "USD",
+      "symbol": "$",
+      "label": { "fr": "USD → Sénégal", "en": "USD → Senegal" },
+      "defaultPayment": "bank",
+      "defaultPayout": "mobile",
+      "maxAmount": 1000,
+      "paymentMethods": ["bank", "debit", "apple_pay", "google_pay", "credit"]
+    }
+  },
+  "payoutMethods": ["mobile", "cash", "bank", "wave"],
+  "providers": [
+    {
+      "id": "wu",
+      "name": "Western Union",
+      "mark": "WU",
+      "color": "#ffcc00",
+      "textColor": "#111",
+      "url": {
+        "USD": "https://www.westernunion.com/us/en/send-money-to-senegal.html",
+        "EUR": "https://www.westernunion.com/fr/fr/envoyer-argent-senegal.html"
+      },
+      "dataOnly": false,
+      "verified": { "USD": true, "EUR": true },
+      "quotes": {
+        "USD": {
+          "feePlacement": "on_top",
+          "payouts": {
+            "mobile": {
+              "receive": { "100": 60695, "500": 303455 },
+              "rateHint": 606.9014,
+              "fees": {
+                "bank": { "100": 0, "500": 0 },
+                "debit": { "100": 1.99, "500": 1.99 },
+                "apple_pay": { "100": 1.99, "500": 1.99 },
+                "google_pay": { "100": 4.99, "500": 16.99 },
+                "credit": { "100": 5.99, "500": 17.99 }
+              }
+            },
+            "cash": {
+              "receive": { "100": 52385, "500": 262320 },
+              "rateHint": { "100": 523.8323, "500": 524.6305 },
+              "fees": {
+                "bank": { "100": 3.99, "500": 4.99 },
+                "debit": { "100": 3.99, "500": 6.99 },
+                "apple_pay": { "100": 3.99, "500": 6.99 },
+                "google_pay": { "100": 6.99, "500": 21.99 },
+                "credit": { "100": 8.99, "500": 23.99 }
+              }
+            },
+            "bank": {
+              "receive": { "100": 52200, "500": 261395 },
+              "rateHint": { "100": 521.9904, "500": 522.7886 },
+              "fees": {
+                "bank": { "100": 3.99, "500": 4.99 },
+                "debit": { "100": 3.99, "500": 6.99 },
+                "apple_pay": { "100": 3.99, "500": 6.99 },
+                "google_pay": { "100": 6.99, "500": 21.99 },
+                "credit": { "100": 8.99, "500": 23.99 }
+              }
+            }
+          }
+        },
+        "EUR": {
+          "feePlacement": "on_top",
+          "payouts": {
+            "mobile": {
+              "receive": { "100": 65600, "500": 327980 },
+              "fees": { "debit": { "100": 1.49, "500": 1.49 }, "bank": { "100": 1.49, "500": 1.49 } }
+            },
+            "wave": {
+              "receive": { "100": 65600, "500": 327980 },
+              "rateHint": 655.9539,
+              "fees": { "debit": { "100": 1.49, "500": 1.49 }, "bank": { "100": 1.49, "500": 1.49 } }
+            },
+            "bank": {
+              "receive": { "100": 65600, "500": 327980 },
+              "fees": { "debit": { "100": 0.99, "500": 2.99 }, "bank": { "100": 0.99, "500": 2.99 } }
+            },
+            "cash": {
+              "receive": { "100": 65600, "500": 327980 },
+              "fees": { "debit": { "100": 2.99, "500": 6.99 }, "bank": { "100": 2.99, "500": 6.99 } }
+            }
+          }
+        }
+      },
+      "notes": {
+        "fr": "Frais ajoutés par-dessus. Le taux et les frais dépendent du mode de réception et du moyen de paiement.",
+        "en": "Fee added on top. Rate and fee depend on payout method and payment method."
+      }
+    },
+    {
+      "id": "remitly",
+      "name": "Remitly",
+      "mark": "RE",
+      "color": "#2e3a8c",
+      "textColor": "#fff",
+      "url": {
+        "USD": "https://www.remitly.com/us/en/money-transfer/send-money-to-senegal",
+        "EUR": "https://www.remitly.com/fr/fr/money-transfer/send-money-to-senegal"
+      },
+      "dataOnly": false,
+      "verified": { "USD": true, "EUR": "receive_only" },
+      "quotes": {
+        "USD": {
+          "feePlacement": "on_top",
+          "standard": {
+            "rate": 603.53,
+            "fee": 0,
+            "receive": { "100": 60353, "500": 301765 },
+            "payouts": ["mobile", "cash", "bank"]
+          },
+          "promo": {
+            "id": "welcome_rate",
+            "rate": 632.18,
+            "cap": 500,
+            "fee": 0,
+            "receive": { "100": 63218, "500": 316090 },
+            "label": {
+              "fr": "Taux de bienvenue, nouveaux clients, un transfert, plafond 500 USD",
+              "en": "Welcome rate, new customers, one transfer, 500 USD cap"
+            }
+          }
+        },
+        "EUR": {
+          "feePlacement": "on_top",
+          "standard": {
+            "rate": 655.96,
+            "fee": null,
+            "feeUnverified": true,
+            "receive": { "100": 65596, "500": 327980 },
+            "payouts": ["mobile", "cash", "bank"]
+          },
+          "promo": {
+            "id": "first_transfer_fee_waiver",
+            "rate": 655.96,
+            "fee": 0,
+            "receive": { "100": 65596, "500": 327980 },
+            "label": {
+              "fr": "Premier transfert : frais offerts. Le tarif récurrent n'a pas été vérifié.",
+              "en": "First transfer: fee waived. Repeat-customer fee was not verified."
+            }
+          }
+        }
+      },
+      "notes": {
+        "fr": "USD : taux du quotidien hors offre de bienvenue. EUR : montant reçu vérifié ; frais récurrents non vérifiés.",
+        "en": "USD: everyday rate, welcome offer kept separate. EUR: receive amount verified; repeat fee not verified."
+      }
+    },
+    {
+      "id": "lemfi",
+      "name": "LemFi",
+      "mark": "LE",
+      "color": "#00b56a",
+      "textColor": "#fff",
+      "url": {
+        "USD": "https://lemfi.com/en-us/international-money-transfer/senegal",
+        "EUR": "https://lemfi.com/fr-fr/international-money-transfer/senegal"
+      },
+      "dataOnly": false,
+      "verified": { "USD": true, "EUR": true },
+      "quotes": {
+        "USD": {
+          "feePlacement": "on_top",
+          "standard": {
+            "rate": 600.5,
+            "fee": 0,
+            "receive": { "100": 60050, "500": 300250 },
+            "payouts": ["mobile"]
+          },
+          "promo": {
+            "id": "lemfi_cash",
+            "includedInNet": false,
+            "label": {
+              "fr": "LemFi Cash montré sur un exemple de 1 000, non inclus dans le net.",
+              "en": "LemFi Cash shown on a 1,000 example, not included in the net."
+            }
+          }
+        },
+        "EUR": {
+          "feePlacement": "on_top",
+          "standard": {
+            "rate": 655.96,
+            "fee": 0,
+            "receive": { "100": 65596, "500": 327980 },
+            "payouts": ["mobile"]
+          },
+          "promo": {
+            "id": "lemfi_cash",
+            "includedInNet": false,
+            "label": {
+              "fr": "LemFi Cash montré sur un exemple de 1 000, non inclus dans le net.",
+              "en": "LemFi Cash shown on a 1,000 example, not included in the net."
+            }
+          }
+        }
+      },
+      "notes": {
+        "fr": "Frais 0. Bonus LemFi Cash exclu du classement.",
+        "en": "Zero fee. LemFi Cash bonus excluded from ranking."
+      }
+    },
+    {
+      "id": "sendwave",
+      "name": "Sendwave",
+      "mark": "SW",
+      "color": "#00a4e4",
+      "textColor": "#fff",
+      "url": {
+        "USD": "https://www.sendwave.com/en/countries/senegal",
+        "EUR": "https://www.sendwave.com/en/countries/senegal"
+      },
+      "dataOnly": false,
+      "verified": { "USD": true, "EUR": true },
+      "quotes": {
+        "USD": {
+          "feePlacement": "on_top",
+          "standard": {
+            "rate": 593.98844,
+            "fee": 0.99,
+            "receive": { "100": 59400, "500": 296995 },
+            "payouts": ["mobile"]
+          },
+          "promo": {
+            "id": "intro_fee_waiver",
+            "fee": 0,
+            "baseFee": 0.99,
+            "receive": { "100": 59400, "500": 296995 },
+            "label": {
+              "fr": "Offre d'accueil : frais de 0,99 USD offerts. Le destinataire reçoit le même montant.",
+              "en": "Intro offer: 0.99 USD fee waived. Recipient still gets the same amount."
+            }
+          }
+        },
+        "EUR": {
+          "feePlacement": "on_top",
+          "standard": {
+            "rate": 655.96,
+            "fee": 1.49,
+            "receive": { "100": 65600, "500": 327980 },
+            "payouts": ["mobile"]
+          },
+          "promo": {
+            "id": "intro_fee_waiver",
+            "fee": 0,
+            "baseFee": 1.49,
+            "receive": { "100": 65600, "500": 327980 },
+            "label": {
+              "fr": "Offre d'accueil : frais de 1,49 EUR offerts. Le destinataire reçoit le même montant.",
+              "en": "Intro offer: 1.49 EUR fee waived. Recipient still gets the same amount."
+            }
+          }
+        }
+      },
+      "notes": {
+        "fr": "Frais standard ajoutés par-dessus. L'offre d'accueil ne change que le total payé.",
+        "en": "Standard fee added on top. The intro offer only changes the sender total."
+      }
+    },
+    {
+      "id": "om",
+      "name": "Orange Money Europe",
+      "mark": "OM",
+      "color": "#ff7900",
+      "textColor": "#fff",
+      "url": {
+        "EUR": "https://orangemoney.fr/"
+      },
+      "dataOnly": false,
+      "verified": { "USD": false, "EUR": true },
+      "quotes": {
+        "EUR": {
+          "feePlacement": "on_top",
+          "maxAmount": 950,
+          "standard": {
+            "rate": 655.957,
+            "receive": { "100": 65595.7, "500": 327978.5 },
+            "feeBands": [
+              { "max": 100, "fee": 2.49 },
+              { "max": 950, "fee": 3.79 }
+            ],
+            "payouts": ["mobile"]
+          },
+          "promo": {
+            "id": "first_transfer_free",
+            "fee": 0,
+            "label": {
+              "fr": "Premier transfert offert pour les nouveaux inscrits.",
+              "en": "First transfer free for new signups."
+            }
+          }
+        }
+      },
+      "notes": {
+        "fr": "Tarifs Europe au 16/11/2026. Frais ajoutés par-dessus. Maximum 950 EUR. Le corridor USD n'a pas de devis public vérifié.",
+        "en": "Europe tariff as of 16 Nov 2026. Fee added on top. Maximum 950 EUR. No verified public USD quote."
+      }
+    }
+  ],
+  "unverified": [
+    {
+      "id": "om-usd",
+      "name": "Orange Money",
+      "corridors": ["USD"],
+      "reason": {
+        "fr": "Aucun devis public officiel USD → Sénégal. orange.sn ne publie pas de taux pour un expéditeur aux États-Unis.",
+        "en": "No official public USD → Senegal quote. orange.sn does not publish a US sender rate."
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "corridors": ["EUR"],
+      "reason": {
+        "fr": "Les 1% publiés concernent les transferts domestiques, pas un devis France → Sénégal.",
+        "en": "The published 1% fee is for domestic transfers, not a France → Senegal quote."
+      }
+    },
+    {
+      "id": "zobo",
+      "name": "Zobo",
+      "corridors": ["USD", "EUR"],
+      "reason": {
+        "fr": "La page publique n'affiche pas de taux Sénégal. Le point de taux a renvoyé une erreur d'autorisation.",
+        "en": "The public page does not print a Senegal rate. The rate endpoint returned an authorization error."
+      }
+    },
+    {
+      "id": "ria",
+      "name": "Ria",
+      "corridors": ["USD"],
+      "reason": {
+        "fr": "La page corridor a renvoyé un challenge Cloudflare. Aucun devis récupéré.",
+        "en": "The corridor page returned a Cloudflare challenge. No quote retrieved."
+      }
+    },
+    {
+      "id": "moneygram",
+      "name": "MoneyGram",
+      "corridors": ["USD"],
+      "reason": {
+        "fr": "Le bloc de taux est resté en chargement et le devis public a demandé un captcha.",
+        "en": "The rate block stayed on loading and the public quote endpoint required a captcha."
+      }
+    },
+    {
+      "id": "taptap",
+      "name": "Taptap Send",
+      "corridors": ["USD", "EUR"],
+      "dataOnly": true,
+      "reason": {
+        "fr": "Données seulement. Aucun devis officiel USD/EUR → Sénégal n'a été vérifié le 27 Déc 2026.",
+        "en": "Data only. No official USD/EUR → Senegal quote was verified on Dec 27, 2026."
+      }
+    }
+  ]
+}
