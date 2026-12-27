@@ -4,11 +4,23 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SovereignSene — Le taux est fixe. Les frais sont du vol.</title>
-<meta name="description" content="Compare Wave, Orange Money, LemFi et Western Union en 2 secondes. Le taux XOF est fixe — seules les marges bougent."/>
+<meta name="description" content="Compare les frais d'envoi vers le Sénégal en 2 secondes. Classement par FCFA net reçu. Taux prestataires mis à jour régulièrement, avec méthodologie."/>
 <link rel="canonical" href="https://sovereignsene.github.io/Teranga/"/>
 <meta property="og:title" content="SovereignSene — Le taux est fixe. Les frais sont du vol."/>
-<meta property="og:description" content="Comparateur de frais d'envoi vers le Sénégal. Zéro blabla, juste les vrais chiffres."/>
+<meta property="og:description" content="Comparateur de frais d'envoi vers le Sénégal. Classement par FCFA net reçu. Zéro blabla, juste les vrais chiffres."/>
 <meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sovereignsene.github.io/Teranga/"/>
+<meta property="og:site_name" content="SovereignSene"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:image" content="https://sovereignsene.github.io/Teranga/og-card.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="SovereignSene — classement par FCFA net reçu"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SovereignSene — Le taux est fixe. Les frais sont du vol."/>
+<meta name="twitter:description" content="Comparateur de frais d'envoi vers le Sénégal. Classement par FCFA net reçu. Zéro blabla, juste les vrais chiffres."/>
+<meta name="twitter:image" content="https://sovereignsene.github.io/Teranga/og-card.png"/>
+<meta name="twitter:image:alt" content="SovereignSene — classement par FCFA net reçu"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -185,6 +197,9 @@
   .modal h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:19px;margin:2px 52px 4px 0}
   @media (min-width:480px){.modal-bg{align-items:center}}
   .hidden{display:none!important;}
+  .home-corridors{margin-top:28px}
+  .home-corridors .micro{margin-bottom:8px}
+  .home-corridors a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--ink);padding:11px 14px;margin-bottom:8px;text-decoration:none;font-weight:700;font-size:13.5px;box-shadow:3px 3px 0 var(--ink)}
 </style>
 </head>
 <body>
@@ -296,8 +311,8 @@
           <span id="pispiFeeTrans">- 800 FCFA</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-          <span>Taxe TTA (0,5%, max 2k)</span>
-          <span id="pispiFeeTax">- 500 FCFA</span>
+          <span>Taxe mobile money client (0%)</span>
+          <span id="pispiFeeTax">- 0 FCFA</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
           <span>Frais de retrait cash (1%, max 5k)</span>
@@ -307,16 +322,16 @@
 
       <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 10px; color: var(--red); font-weight: 700; border-top: 1px solid var(--ink); padding-top: 8px;">
         <span>Total des frais cachés</span>
-        <span id="pispiFees">- 2 300 FCFA</span>
+        <span id="pispiFees">- 1 800 FCFA</span>
       </div>
       <div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px; font-weight: 800;">
         <span>Reçu réellement :</span>
-        <span id="pispiNet">97 700 FCFA</span>
+        <span id="pispiNet">98 200 FCFA</span>
       </div>
     </div>
     
     <p style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 700;">
-      "Vive le retour au Moyen Âge" comme dit le tweet. Ils te taxent sur l'origine invisible de ton argent. Exigeons la transparence.
+      Taxe client de 0,5% sur les transferts abrogée par le Décret n° 2026-2416 (19 nov. 2026, LFR 2026). Le simulateur applique 0% de taxe mobile money côté client. Restent les frais de transfert et le retrait cash.
     </p>
   </section>
 
@@ -324,7 +339,7 @@
     <p class="micro" style="margin-bottom:8px">03 · Qui mange le moins</p>
     <div id="cards">Chargement…</div>
     <p class="micro" style="margin-top:8px; color:var(--grey);">Méthodologie : Frais fixes + marge de change estimée. Sources : sites officiels.</p>
-    <p style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 28 Oct 2026</p>
+    <p style="font-family:'Space Mono',monospace; font-size:10px; color:var(--ink); font-weight:700; text-align:right; margin-top:8px;">Dernière vérification des taux : 26 Déc 2026</p>
   </section>
 
   <section class="sov" id="sovSection">
@@ -435,8 +450,8 @@
       <div class="a">Parce que Wave applique souvent des frais nuls ou très réduits sur les petits montants, contrairement aux opérateurs traditionnels qui facturent des frais fixes élevés.</div>
     </details>
     <details>
-      <summary>Puis-je envoyer en dollars ou en livres ?</summary>
-      <div class="a">Oui. Sélectionnez le corridor US ou UK en haut de la page. Le taux de change fluctue tous les jours sur ces devises.</div>
+      <summary>Puis-je envoyer en dollars ?</summary>
+      <div class="a">Oui. Sélectionnez le corridor US en haut de la page. Le taux de change fluctue tous les jours sur cette devise.</div>
     </details>
     <details>
       <summary>C'est quoi, un Sukuk ?</summary>
@@ -456,6 +471,19 @@
     </details>
   </section>
 
+  <section class="home-corridors">
+    <p class="micro">Corridors</p>
+    <a href="https://sovereignsene.github.io/Teranga/usa-senegal/">USA → Senegal · USD to FCFA <span>→</span></a>
+    <a href="https://sovereignsene.github.io/Teranga/france-senegal/">France → Sénégal · EUR vers FCFA <span>→</span></a>
+    <a href="https://sovereignsene.github.io/Teranga/italie-senegal/">Italie → Sénégal · EUR vers FCFA <span>→</span></a>
+  </section>
+
+  <!-- Affiliate disclosure: paste immediately above <footer> -->
+  <aside class="affiliate-disclosure" aria-label="Divulgation d'affiliation" style="margin-top:28px;background:#f2eee6;border:3px solid #12160f;box-shadow:4px 4px 0 #12160f;padding:14px 16px;border-radius:0;">
+    <p lang="fr" style="margin:0;font-family:'Space Mono',monospace;font-size:12px;line-height:1.5;color:#12160f;"><strong>Divulgation :</strong> SovereignSene peut percevoir une commission sur certains liens partenaires, sans frais supplémentaires pour vous. Les commissions ne changent jamais le classement par FCFA net reçu.</p>
+    <p lang="en" style="margin:8px 0 0;font-family:'Space Mono',monospace;font-size:11.5px;line-height:1.5;color:#6b7268;">Disclosure: SovereignSene may earn a commission on some partner links, at no extra cost to you. Commissions never change the ranking by net FCFA received.</p>
+  </aside>
+
   <footer>
     <p class="sig">SovereignSene — fait main, entre Dakar & Paris.</p>
     <p>Zéro template. Zéro promesse en l'air. Frais : structures publiées des opérateurs — ce ne sont pas des conseils financiers.<br/>© <span id="yr"></span> SovereignSene · taux mis à jour manuellement</p>
@@ -466,7 +494,7 @@
 <script>
 var $ = function(id){ return document.getElementById(id); };
 var PEG = 655.957;
-var R = { USD:1.085, CAD:1.565, GBP:0.845, CNY:7.85 };
+var R = { USD:1.085, CAD:1.565, CNY:7.85 };
 var corridor = 'FR';
 var amount = 100;
 var mode = 'send';
@@ -690,7 +718,7 @@ async function loadRates(){
   try {
     var res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json', {cache:'no-store'});
     var d = await res.json();
-    R.USD = d.eur.usd; R.CAD = d.eur.cad; R.GBP = d.eur.gbp || R.GBP; R.CNY = d.eur.cny || R.CNY;
+    R.USD = d.eur.usd; R.CAD = d.eur.cad; R.CNY = d.eur.cny || R.CNY;
     if (d.eur.xau){ goldGram = (1/d.eur.xau) * PEG / 31.1035; goldCalc(); }
     lastSync = Date.now();
     render(); syncLabel();
@@ -860,8 +888,8 @@ function calcPiSpi() {
     // 0.8% Transfer Fee
     transferFee = amount * 0.008; 
     
-    // 0.5% TTA Tax (capped at 2,000 FCFA)
-    tax = Math.min(amount * 0.005, 2000); 
+    // Customer 0.5% transfer tax repealed by Décret n° 2026-2416 (19 Nov 2026, LFR 2026) — 0%
+    tax = 0; 
     
     // 1% Withdrawal Fee (capped at 5,000 FCFA)
     withdrawalFee = Math.min(amount * 0.01, 5000); 
