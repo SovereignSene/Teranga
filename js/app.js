@@ -410,9 +410,10 @@
     }
 
     var spread = 0;
-    if (rows.length > 1 && rows[0].senderPays != null && rows[rows.length - 1].senderPays != null) {
-      spread = Math.round((rows[rows.length - 1].senderPays - rows[0].senderPays) * data.midMarket[corridor === 'EUR' ? 'EUR' : 'USD']);
-    } else if (rows.length) {
+    var knownCost = rows.filter(function (row) { return row.senderPays != null; });
+    if (knownCost.length > 1) {
+      spread = Math.round((knownCost[knownCost.length - 1].senderPays - knownCost[0].senderPays) * data.midMarket[corridor === 'EUR' ? 'EUR' : 'USD']);
+    } else if (rows.length > 1) {
       spread = rows[0].receive - rows[rows.length - 1].receive;
     }
     $('wuLostAmount').textContent = fmt(spread);
@@ -421,7 +422,8 @@
     if (!inRange) {
       $('sovText').textContent = t('amountRange');
     } else if (rows.length > 1) {
-      $('sovText').textContent = t('savedLead') + ' ' + rows[0].name + ' / ' + rows[rows.length - 1].name + '.';
+      var lastKnown = knownCost.length ? knownCost[knownCost.length - 1] : rows[rows.length - 1];
+      $('sovText').textContent = t('savedLead') + ' ' + rows[0].name + ' / ' + lastKnown.name + '.';
     } else {
       $('sovText').textContent = t('savedLead');
     }
@@ -439,7 +441,7 @@
     var unverified = calc.unverifiedFor(data, corridor);
     $('unverifiedCards').innerHTML = unverified.map(function (u) {
       return '<div class="op unverified"><div class="op-top"><div><div class="op-name">' + u.name + '</div>'
-        + '<div class="op-note">' + u.reason[lang] + (u.dataOnly ? ' · ' + t('dataOnly') : '') + '</div></div>'
+        + '<div class="op-note">' + u.reason[lang] + '</div></div>'
         + '<span class="tag tag-worst">' + (lang === 'fr' ? 'NON VÉRIFIÉ' : 'UNVERIFIED') + '</span></div></div>';
     }).join('');
 
