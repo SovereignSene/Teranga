@@ -1,0 +1,46 @@
+name: Refresh provider rates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */3 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Chrome for Remitly public page render
+        run: |
+          if ! command -v google-chrome >/dev/null; then
+            wget -qO- https://dl.google.com/linux/linux_signing_key.pub | sudo tee /usr/share/keyrings/google-chrome.gpg >/dev/null
+            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+            sudo apt-get update
+            sudo apt-get install -y google-chrome-stable
+          fi
+      - name: Refresh and validate public quotes
+        run: python3 scripts/refresh_rates.py --write
+      - name: Test validated snapshot
+        run: npm test
+      - name: Open data-only pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: Refresh regularly updated provider rates
+          title: Refresh regularly updated provider rates
+          body: |
+            Automated refresh of public provider quotes.
+            Only `data/providers.json` is updated.
+            Failed or implausible fetches keep the previous timestamp and mark stale data.
+            This pull request is not merged automatically. GitHub Pages publishes from `main`.
+          branch: automated/refresh-provider-rates
+          add-paths: data/providers.json
