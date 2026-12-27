@@ -151,6 +151,8 @@
     }
 
     var senderPays = fee == null ? null : (feePlacement === 'on_top' ? amount + fee : amount);
+    var sampled = amount === 100 || amount === 500;
+    var estimated = !sampled;
 
     return {
       id: provider.id,
@@ -173,6 +175,7 @@
       feePlacement: feePlacement,
       senderPays: senderPays,
       receive: receive,
+      estimated: estimated,
       promoApplied: promoApplied,
       promo: promoApplied ? promo : null,
       notes: provider.notes
@@ -196,12 +199,32 @@
       if (q.available && q.verified) rows.push(q);
     });
     rows.sort(function (a, b) {
+      var av = (a.senderPays && a.senderPays > 0) ? (a.receive / a.senderPays) : null;
+      var bv = (b.senderPays && b.senderPays > 0) ? (b.receive / b.senderPays) : null;
+      if (av != null && bv != null && bv !== av) return bv - av;
+      if (av != null && bv == null) return -1;
+      if (av == null && bv != null) return 1;
       if (b.receive !== a.receive) return b.receive - a.receive;
       var ap = a.senderPays == null ? Infinity : a.senderPays;
       var bp = b.senderPays == null ? Infinity : b.senderPays;
       return ap - bp;
     });
     return rows;
+  }
+
+  function unavailableQuotes(data, opts) {
+    var out = [];
+    (data.providers || []).forEach(function (p) {
+      var q = quoteProvider(data, p, {
+        corridor: opts.corridor,
+        amount: opts.amount,
+        payout: opts.payout,
+        payment: opts.payment,
+        usePromo: false
+      });
+      if (q.verified && !q.available) out.push(q);
+    });
+    return out;
   }
 
   function promoQuotes(data, opts) {
@@ -270,6 +293,7 @@
     interpolateReceive: interpolateReceive,
     quoteProvider: quoteProvider,
     rankQuotes: rankQuotes,
+    unavailableQuotes: unavailableQuotes,
     promoQuotes: promoQuotes,
     unverifiedFor: unverifiedFor,
     midMarketReceive: midMarketReceive,

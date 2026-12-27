@@ -11,9 +11,12 @@
   var payout = 'mobile';
   var payment = 'debit';
   var liveUsd = null;
+  var liveCny = 7.85;
   var lastSync = null;
   var goldGram = 0;
   var karat = 18;
+  var showCny = false;
+  var range = '7d';
 
   var I18N = {
     fr: {
@@ -23,7 +26,7 @@
       h1a: 'Le taux est fixe.',
       h1b: 'Les frais sont du vol.',
       sub: 'Compare ce que ta famille reçoit en FCFA, et ce que tu paies au total. EUR et USD vers le Sénégal.',
-      ticker: ['MOBILE MONEY ≠ CASH', 'FRAIS AJOUTÉS OU DÉDUITS', 'OFFRES 1ER TRANSFERT À PART', '655,957 — ANCRAGE EUR', 'FCFA NET REÇU'],
+      ticker: ['WAVE — 0€ JUSQU\'À 100€', 'WU — ÉCART VS MARCHÉ', 'OR 24K — CALCULETTE EN BAS', '655,957 — LE CHIFFRE QUI NE BOUGE JAMAIS', 'SUKUK TERANGA — BIENTÔT'],
       step1: '01 · Ton corridor',
       step2: '02 · Combien',
       send: "J'ENVOIE",
@@ -41,6 +44,8 @@
       credit: 'Carte crédit',
       bankPay: 'Compte bancaire',
       gold: 'CALC OR',
+      cny: 'COMMERCE CNY',
+      sukuk: 'SUKUK',
       pispiTitle: 'Retrait après réception',
       pispiLead: 'Simulation pour un transfert reçu via PI-SPI, puis retiré en espèces.',
       pispiAmount: 'Montant reçu via PI-SPI (FCFA) :',
@@ -48,11 +53,11 @@
       pispiFeeCash: 'Frais de retrait cash (1%, max 5k)',
       pispiTotal: 'Total des frais',
       pispiNet: 'Reçu réellement :',
-      step3: '03 · Qui verse le plus',
-      method: 'Méthodologie : taux prestataires mis à jour régulièrement. Classement sur le FCFA net reçu, devis vérifiés seulement, hors offres premier transfert. Les frais ajoutés n\'amputent pas le montant reçu ; ils augmentent le total payé.',
+      step3: '03 · Qui coûte le moins au total',
+      method: 'Méthodologie : taux prestataires mis à jour régulièrement. Classement selon le coût total pour l\'expéditeur, frais ajoutés compris, devis vérifiés seulement, hors offres premier transfert. Les montants hors 100 et 500 sont des estimations.',
       verifiedOn: 'Dernière vérification des taux :',
       unverifiedTitle: 'Prestataires non vérifiés',
-      unverifiedLead: 'Ces prestataires restent visibles, sans montant inventé et hors classement.',
+      unverifiedLead: 'Ces prestataires restent visibles, hors classement, faute de devis public confirmé.',
       promoTitle: 'Offres premier transfert',
       promoLead: 'Séparées du tarif standard. Un nouveau client seulement, souvent une fois.',
       spreadTitle: 'ÉCART VÉRIFIÉ',
@@ -66,10 +71,15 @@
       senderUnknown: 'Total : frais récurrents non vérifiés',
       sendCta: 'Voir le site →',
       dataOnly: 'Données seulement',
-      best: 'MEILLEUR NET',
-      worst: 'MOINS BON NET',
+      best: 'MEILLEUR COÛT',
+      worst: 'COÛT LE PLUS ÉLEVÉ',
       unavailable: 'Indisponible pour ce mode',
       overMax: 'Maximum',
+      estimate: 'Estimation',
+      amountRange: 'Le comparateur couvre les montants de 10 à 1 000. Le montant saisi n\'a pas été modifié.',
+      amountInvalid: 'Entre un montant valide. La saisie n\'a pas été modifiée.',
+      providerMax: 'Pas de devis fiable au-delà de',
+      sampledOnly: 'Devis contrôlés à 100 et 500. Les autres montants sont des estimations.',
       savedLead: 'FCFA de plus pour ta famille si tu prends le meilleur devis vérifié plutôt que le moins bon, sur ce seul envoi.',
       rateFixed: '1 € = 655,957 FCFA — ancrage, toujours',
       rateUsd: '1 $ =',
@@ -86,7 +96,7 @@
       faq5aEur: 'L\'ancrage EUR/FCFA ne bouge pas. Le taux que l\'opérateur te donne, lui, peut bouger, tout comme ses frais.',
       faq5aUsd: 'Oui. Sur le corridor USD, le taux de change et les marges des opérateurs bougent. Vérifie le FCFA net avant d\'envoyer.',
       footer: 'Taux prestataires mis à jour régulièrement, avec méthodologie. Ce ne sont pas des conseils financiers.',
-      footerManual: 'fichier data/providers.json · mise à jour manuelle ou script de rafraîchissement',
+      footerManual: 'taux mis à jour régulièrement',
       pollQ: 'Ton plus gros problème avec les envois d\'argent ?',
       alertTitle: 'Alerte frais',
       alertBody: 'Laisse ton email et ton WhatsApp. On te prévient quand un devis vérifié bouge. Zéro spam.',
@@ -112,7 +122,7 @@
       h1a: 'The rate is fixed.',
       h1b: 'The fees are the leak.',
       sub: 'Compare the FCFA your family receives and the total you pay. EUR and USD to Senegal.',
-      ticker: ['MOBILE MONEY ≠ CASH', 'FEES ON TOP OR DEDUCTED', 'FIRST-TRANSFER OFFERS KEPT APART', '655.957 — EUR PEG', 'NET FCFA RECEIVED'],
+      ticker: ['WAVE — €0 UP TO €100', 'WU — GAP VS MARKET', '24K GOLD — CALCULATOR BELOW', '655.957 — THE FIGURE THAT NEVER MOVES', 'SUKUK TERANGA — COMING SOON'],
       step1: '01 · Your corridor',
       step2: '02 · Amount',
       send: 'I SEND',
@@ -130,6 +140,8 @@
       credit: 'Credit card',
       bankPay: 'Bank account',
       gold: 'GOLD CALC',
+      cny: 'CNY TRADE',
+      sukuk: 'SUKUK',
       pispiTitle: 'Cash-out after receipt',
       pispiLead: 'Simulation for a transfer received via PI-SPI, then withdrawn as cash.',
       pispiAmount: 'Amount received via PI-SPI (FCFA):',
@@ -137,11 +149,11 @@
       pispiFeeCash: 'Cash withdrawal fee (1%, max 5k)',
       pispiTotal: 'Total fees',
       pispiNet: 'Actually received:',
-      step3: '03 · Who pays out the most',
-      method: 'Methodology: regularly updated provider rates. Ranking uses net FCFA received from verified quotes only, excluding first-transfer offers. Fees added on top do not reduce the payout; they raise the sender total.',
+      step3: '03 · Who costs the least in total',
+      method: 'Methodology: regularly updated provider rates. Ranking uses total sender cost, including fees charged on top, from verified quotes only, excluding first-transfer offers. Amounts other than 100 and 500 are estimates.',
       verifiedOn: 'Provider rates last checked:',
       unverifiedTitle: 'Unverified providers',
-      unverifiedLead: 'These providers stay visible, with no invented amount and no place in the ranking.',
+      unverifiedLead: 'These providers stay visible, outside the ranking, because no public quote was confirmed.',
       promoTitle: 'First-transfer offers',
       promoLead: 'Kept apart from standard pricing. New customers only, usually once.',
       spreadTitle: 'VERIFIED SPREAD',
@@ -155,10 +167,15 @@
       senderUnknown: 'Total: repeat fee not verified',
       sendCta: 'Open site →',
       dataOnly: 'Data only',
-      best: 'BEST NET',
-      worst: 'LOWEST NET',
+      best: 'BEST TOTAL COST',
+      worst: 'HIGHEST TOTAL COST',
       unavailable: 'Not available for this method',
       overMax: 'Maximum',
+      estimate: 'Estimate',
+      amountRange: 'The comparator covers amounts from 10 to 1,000. Your entry was left unchanged.',
+      amountInvalid: 'Enter a valid amount. Your entry was left unchanged.',
+      providerMax: 'No reliable quote above',
+      sampledOnly: 'Quotes checked at 100 and 500. Other amounts are estimates.',
       savedLead: 'extra FCFA for your family if you take the best verified quote instead of the worst, on this one transfer.',
       rateFixed: '€1 = 655.957 FCFA — pegged, always',
       rateUsd: '$1 =',
@@ -175,7 +192,7 @@
       faq5aEur: 'The EUR/FCFA peg does not move. The rate a provider gives you can still move, and so can its fees.',
       faq5aUsd: 'Yes. On the USD corridor, the exchange rate and provider margins move. Check net FCFA before you send.',
       footer: 'Regularly updated provider rates, with methodology. Not financial advice.',
-      footerManual: 'data/providers.json · manual update or refresh script',
+      footerManual: 'rates updated regularly',
       pollQ: 'What is your biggest problem with sending money?',
       alertTitle: 'Fee alert',
       alertBody: 'Leave your email and WhatsApp. We ping you when a verified quote moves. No spam.',
@@ -244,6 +261,8 @@
       html += '<button class="chip' + (k === corridor ? ' active' : '') + '" data-id="' + k + '" onclick="setCorridor(\'' + k + '\')">' + data.corridors[k].label[lang] + '</button>';
     });
     html += '<button class="chip goldchip" onclick="openGold()">' + t('gold') + '</button>';
+    html += '<button class="chip' + (showCny ? ' active' : '') + '" onclick="toggleCny()">' + t('cny') + '</button>';
+    html += '<button class="chip sukuk" onclick="openModal(\'sukukModal\')">' + t('sukuk') + '</button>';
     $('chips').innerHTML = html;
   }
 
@@ -276,6 +295,12 @@
     loadHistory();
   };
 
+  window.toggleCny = function () {
+    showCny = !showCny;
+    buildChips();
+    render();
+  };
+
   window.setPayout = function (p) { payout = p; buildMethodChips(); render(); };
   window.setPayment = function (p) { payment = p; buildMethodChips(); render(); };
   window.setLang = setLang;
@@ -289,12 +314,21 @@
     render();
   };
 
-  window.setAmount = function (v) {
-    v = Math.max(10, Math.min(cor().maxAmount, parseInt(v, 10) || 100));
-    amount = v;
-    $('amountInput').value = v;
-    $('slider').value = v;
-    $('slider').style.setProperty('--fill', ((v - 10) / (cor().maxAmount - 10) * 100) + '%');
+  window.setAmount = function (v, fromSlider) {
+    var parsed = parseInt(v, 10);
+    if (!isFinite(parsed)) {
+      $('amountNotice').textContent = t('amountInvalid');
+      return;
+    }
+    amount = parsed;
+    if (!fromSlider) $('amountInput').value = parsed;
+    if (parsed >= 10 && parsed <= 1000) {
+      $('slider').value = parsed;
+      $('slider').style.setProperty('--fill', ((parsed - 10) / 990 * 100) + '%');
+      $('amountNotice').textContent = (parsed === 100 || parsed === 500) ? '' : t('sampledOnly');
+    } else {
+      $('amountNotice').textContent = t('amountRange');
+    }
     render();
   };
 
@@ -310,20 +344,23 @@
     var vsLabel = eaten > 0 ? ('−' + fmt(eaten) + ' FCFA') : (eaten < 0 ? ('+' + fmt(-eaten) + ' FCFA') : '0 FCFA');
     var hi = rows[0].receive, lo = rows[rows.length - 1].receive;
     var width = (hi === lo) ? 100 : Math.max(14, Math.round((q.receive - lo) / (hi - lo) * 86) + 14);
-    var cls = i === 0 ? 'op best' : (i === rows.length - 1 ? 'op worst' : 'op');
+    var known = rows.filter(function (row) { return row.senderPays != null; });
+    var worstId = known.length ? known[known.length - 1].id : null;
+    var cls = i === 0 ? 'op best' : (q.id === worstId && known.length > 1 ? 'op worst' : 'op');
     var tag = i === 0 ? '<span class="tag tag-best">' + t('best') + '</span>'
-      : (i === rows.length - 1 && rows.length > 1 ? '<span class="tag tag-worst">' + t('worst') + '</span>' : '');
-    var fill = i === 0 ? 'var(--acid)' : (i === rows.length - 1 ? 'var(--red)' : 'var(--green)');
+      : (q.id === worstId && known.length > 1 ? '<span class="tag tag-worst">' + t('worst') + '</span>' : '');
+    var fill = i === 0 ? 'var(--acid)' : (q.id === worstId ? 'var(--red)' : 'var(--green)');
     var pays = q.senderPays == null ? t('senderUnknown') : (t('senderPays') + ' ' + fmt(q.senderPays, 2) + ' ' + cor().symbol);
     var cta = q.dataOnly || !q.url ? '<p class="op-note" style="margin-top:11px">' + t('dataOnly') + '</p>'
       : '<a class="cta" href="' + q.url + '" target="_blank" rel="noopener">' + t('sendCta') + '</a>';
+    var estimateTag = q.estimated ? ' · ' + t('estimate') : '';
     return '<div class="' + cls + '">'
       + '<div class="op-top">'
       + '<span class="op-logo" style="background:' + q.color + ';color:' + q.textColor + '">' + q.mark + '</span>'
-      + '<div><div class="op-name">' + q.name + '</div><div class="op-note">' + feeText(q) + '</div></div>'
+      + '<div><div class="op-name">' + q.name + '</div><div class="op-note">' + feeText(q) + estimateTag + '</div></div>'
       + tag
       + '</div>'
-      + '<div class="op-fcfa">' + fmt(q.receive) + ' <span style="font-size:13px">FCFA</span></div>'
+      + '<div class="op-fcfa">' + fmt(q.receive) + ' <span style="font-size:13px">FCFA</span>' + (q.estimated ? ' <span style="font-size:12px">' + t('estimate') + '</span>' : '') + '</div>'
       + '<div class="op-feebar"><div class="op-fill" style="width:' + width + '%;background:' + fill + '"></div></div>'
       + '<div class="op-fee"><span>' + pays + '</span><span>' + t('vsMarket') + ': <b>' + vsLabel + '</b></span></div>'
       + cta
@@ -353,32 +390,51 @@
       }
     }
 
-    var rows = calc.rankQuotes(data, { corridor: corridor, amount: amount, payout: payout, payment: payment });
-    if (!rows.length) {
+    var inRange = amount >= 10 && amount <= 1000;
+    var rows = inRange ? calc.rankQuotes(data, { corridor: corridor, amount: amount, payout: payout, payment: payment }) : [];
+    var unavailable = inRange ? calc.unavailableQuotes(data, { corridor: corridor, amount: amount, payout: payout, payment: payment }) : [];
+    if (!inRange) {
+      $('cards').innerHTML = '<p class="op-note">' + t('amountRange') + '</p>';
+    } else if (!rows.length) {
       $('cards').innerHTML = '<p class="op-note">' + t('unavailable') + '</p>';
     } else {
       $('cards').innerHTML = rows.map(function (q, i) { return cardHtml(q, i, rows, mid); }).join('');
     }
+    if (unavailable.length) {
+      $('cards').innerHTML += unavailable.map(function (q) {
+        var why = q.reason === 'over_max'
+          ? t('providerMax') + ' ' + q.maxAmount + ' ' + cor().symbol
+          : t('unavailable');
+        return '<div class="op unverified"><div class="op-top"><div><div class="op-name">' + q.name + '</div><div class="op-note">' + why + '</div></div></div></div>';
+      }).join('');
+    }
 
-    var spread = rows.length ? rows[0].receive - rows[rows.length - 1].receive : 0;
+    var spread = 0;
+    if (rows.length > 1 && rows[0].senderPays != null && rows[rows.length - 1].senderPays != null) {
+      spread = Math.round((rows[rows.length - 1].senderPays - rows[0].senderPays) * data.midMarket[corridor === 'EUR' ? 'EUR' : 'USD']);
+    } else if (rows.length) {
+      spread = rows[0].receive - rows[rows.length - 1].receive;
+    }
     $('wuLostAmount').textContent = fmt(spread);
     $('wuOutcome').textContent = t('spreadLead');
-    $('sovNum').textContent = fmt(spread) + ' FCFA';
-    if (rows.length > 1) {
+    $('sovNum').textContent = inRange ? (fmt(spread) + ' FCFA') : '—';
+    if (!inRange) {
+      $('sovText').textContent = t('amountRange');
+    } else if (rows.length > 1) {
       $('sovText').textContent = t('savedLead') + ' ' + rows[0].name + ' / ' + rows[rows.length - 1].name + '.';
     } else {
       $('sovText').textContent = t('savedLead');
     }
 
-    var promos = calc.promoQuotes(data, { corridor: corridor, amount: amount, payout: payout, payment: payment });
-    $('promoCards').innerHTML = promos.length ? promos.map(function (q) {
+    var promos = inRange ? calc.promoQuotes(data, { corridor: corridor, amount: amount, payout: payout, payment: payment }) : [];
+    $('promoCards').innerHTML = !inRange ? '<p class="op-note">' + t('amountRange') + '</p>' : (promos.length ? promos.map(function (q) {
       var label = q.promo && q.promo.label ? q.promo.label[lang] : '';
       var pays = q.senderPays == null ? t('feeUnknown') : fmt(q.senderPays, 2) + ' ' + cor().symbol;
       return '<div class="op"><div class="op-top"><span class="op-logo" style="background:' + q.color + ';color:' + q.textColor + '">' + q.mark + '</span>'
         + '<div><div class="op-name">' + q.name + '</div><div class="op-note">' + label + '</div></div></div>'
         + '<div class="op-fcfa">' + fmt(q.receive) + ' <span style="font-size:13px">FCFA</span></div>'
         + '<div class="op-fee"><span>' + t('promoFee') + ' ' + pays + '</span></div></div>';
-    }).join('') : '<p class="op-note">—</p>';
+    }).join('') : '<p class="op-note">—</p>');
 
     var unverified = calc.unverifiedFor(data, corridor);
     $('unverifiedCards').innerHTML = unverified.map(function (u) {
@@ -387,8 +443,15 @@
         + '<span class="tag tag-worst">' + (lang === 'fr' ? 'NON VÉRIFIÉ' : 'UNVERIFIED') + '</span></div></div>';
     }).join('');
 
-    $('chartWrap').classList.toggle('hidden', corridor === 'EUR');
-    $('fixedWrap').classList.toggle('hidden', corridor !== 'EUR');
+    $('chartWrap').classList.toggle('hidden', corridor === 'EUR' || showCny);
+    $('fixedWrap').classList.toggle('hidden', corridor !== 'EUR' || showCny);
+    if ($('cnyWrap')) {
+      $('cnyWrap').classList.toggle('hidden', !showCny);
+      if (showCny && $('cnyBig')) {
+        var cnyCost = corridor === 'EUR' ? amount * liveCny : amount * (liveUsd || data.midMarket.USD) / data.midMarket.EUR * liveCny;
+        $('cnyBig').textContent = fmt(amount * (corridor === 'EUR' ? data.midMarket.EUR : (liveUsd || data.midMarket.USD))) + ' FCFA · ≈ ¥' + fmt(cnyCost);
+      }
+    }
   }
 
   async function loadRates() {
@@ -396,6 +459,7 @@
       var res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json', { cache: 'no-store' });
       var d = await res.json();
       if (d.eur && d.eur.usd) liveUsd = data.midMarket.EUR / d.eur.usd;
+      if (d.eur && d.eur.cny) liveCny = d.eur.cny;
       if (d.eur && d.eur.xau) { goldGram = (1 / d.eur.xau) * data.midMarket.EUR / 31.1035; goldCalc(); }
       lastSync = Date.now();
       render();
@@ -420,9 +484,10 @@
 
   async function loadHistory() {
     if (!data) return;
-    var showChart = corridor !== 'EUR';
+    var showChart = corridor !== 'EUR' && !showCny;
     $('chartWrap').classList.toggle('hidden', !showChart);
-    $('fixedWrap').classList.toggle('hidden', corridor !== 'EUR');
+    $('fixedWrap').classList.toggle('hidden', corridor !== 'EUR' || showCny);
+    if ($('cnyWrap')) $('cnyWrap').classList.toggle('hidden', !showCny);
     if (!showChart) return;
     var live = liveUsd || data.midMarket.USD;
     drawSpark([live * 0.998, live]);
@@ -511,22 +576,31 @@
   }
 
   var FEE_ALERT_URL = 'https://script.google.com/macros/s/AKfycbwipiXPpoXNHE1ICDpXT8JBcQUdpNHdLhn50Nc34-vegkWv7aG6AYk2P_XEsxwp4-k/exec';
-  window.submitFeeAlert = function (e) {
+  window.setRange = function (r) {
+    range = r;
+    document.querySelectorAll('.rng').forEach(function (b) { b.classList.toggle('active', b.dataset.r === r); });
+    loadHistory();
+  };
+
+  window.submitFeeAlert = function (e, sfx) {
     if (e) e.preventDefault();
-    var form = $('feeAlertForm');
-    var btn = $('feeAlertBtn');
+    sfx = sfx || '';
+    var form = sfx === 'Modal' ? $('waitlistFormModal') : $('feeAlertForm');
+    var btn = sfx === 'Modal' ? form.querySelector('button') : $('feeAlertBtn');
+    var okMsg = sfx === 'Modal' ? $('waitlistOkModal') : $('feeAlertOk');
+    var errMsg = sfx === 'Modal' ? null : $('feeAlertErr');
     btn.disabled = true;
     btn.textContent = lang === 'fr' ? 'Chargement...' : 'Loading...';
-    $('feeAlertErr').style.display = 'none';
+    if (errMsg) errMsg.style.display = 'none';
     var formData = new FormData(form);
     formData.set('lang', lang);
     fetch(FEE_ALERT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(formData) }).then(function () {
       form.style.display = 'none';
-      $('feeAlertOk').style.display = 'block';
+      okMsg.style.display = 'block';
     }).catch(function () {
-      $('feeAlertErr').style.display = 'block';
+      if (errMsg) errMsg.style.display = 'block';
       btn.disabled = false;
-      btn.textContent = t('alertBtn');
+      btn.textContent = sfx === 'Modal' ? 'Rejoindre' : t('alertBtn');
     });
   };
 
@@ -558,7 +632,7 @@
       q = new URLSearchParams(location.search);
       if (q.get('corridor') && data.corridors[q.get('corridor')]) corridor = q.get('corridor');
       if (q.get('lang') === 'en' || q.get('lang') === 'fr') lang = q.get('lang');
-      if (q.get('amount')) amount = Math.max(10, Math.min(1000, parseInt(q.get('amount'), 10) || 100));
+      if (q.get('amount')) amount = parseInt(q.get('amount'), 10) || 100;
     } catch (e) {}
     payout = data.corridors[corridor].defaultPayout;
     payment = data.corridors[corridor].defaultPayment;

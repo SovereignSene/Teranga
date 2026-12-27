@@ -330,8 +330,8 @@
       "name": "Orange Money",
       "corridors": ["USD"],
       "reason": {
-        "fr": "Aucun devis public officiel USD → Sénégal. orange.sn ne publie pas de taux pour un expéditeur aux États-Unis.",
-        "en": "No official public USD → Senegal quote. orange.sn does not publish a US sender rate."
+        "fr": "Pas de devis public confirmé pour un envoi en dollars vers le Sénégal.",
+        "en": "No confirmed public quote for a US dollar transfer to Senegal."
       }
     },
     {
@@ -339,8 +339,8 @@
       "name": "Wave",
       "corridors": ["EUR"],
       "reason": {
-        "fr": "Les 1% publiés concernent les transferts domestiques, pas un devis France → Sénégal.",
-        "en": "The published 1% fee is for domestic transfers, not a France → Senegal quote."
+        "fr": "Pas de devis public confirmé pour un envoi international vers le Sénégal.",
+        "en": "No confirmed public quote for an international transfer to Senegal."
       }
     },
     {
@@ -348,8 +348,8 @@
       "name": "Zobo",
       "corridors": ["USD", "EUR"],
       "reason": {
-        "fr": "La page publique n'affiche pas de taux Sénégal. Le point de taux a renvoyé une erreur d'autorisation.",
-        "en": "The public page does not print a Senegal rate. The rate endpoint returned an authorization error."
+        "fr": "Pas de devis public confirmé pour le Sénégal.",
+        "en": "No confirmed public quote for Senegal."
       }
     },
     {
@@ -357,8 +357,8 @@
       "name": "Ria",
       "corridors": ["USD"],
       "reason": {
-        "fr": "La page corridor a renvoyé un challenge Cloudflare. Aucun devis récupéré.",
-        "en": "The corridor page returned a Cloudflare challenge. No quote retrieved."
+        "fr": "Pas de devis public confirmé pour un envoi en dollars vers le Sénégal.",
+        "en": "No confirmed public quote for a US dollar transfer to Senegal."
       }
     },
     {
@@ -366,8 +366,8 @@
       "name": "MoneyGram",
       "corridors": ["USD"],
       "reason": {
-        "fr": "Le bloc de taux est resté en chargement et le devis public a demandé un captcha.",
-        "en": "The rate block stayed on loading and the public quote endpoint required a captcha."
+        "fr": "Pas de devis public confirmé pour un envoi en dollars vers le Sénégal.",
+        "en": "No confirmed public quote for a US dollar transfer to Senegal."
       }
     },
     {
@@ -376,8 +376,8 @@
       "corridors": ["USD", "EUR"],
       "dataOnly": true,
       "reason": {
-        "fr": "Données seulement. Aucun devis officiel USD/EUR → Sénégal n'a été vérifié le 27 Déc 2026.",
-        "en": "Data only. No official USD/EUR → Senegal quote was verified on Dec 27, 2026."
+        "fr": "Données seulement. Pas de devis public confirmé pour ce corridor.",
+        "en": "Data only. No confirmed public quote for this corridor."
       }
     }
   ]

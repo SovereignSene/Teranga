@@ -111,6 +111,16 @@ describe('EUR quotes', () => {
     assert.equal(byId(mobile, 'remitly').receive, 327980);
   });
 
+  it('ranks EUR €500 by total sender cost when receives are nearly identical', () => {
+    const mobile = rank('EUR', 500, 'mobile', 'debit');
+    const known = mobile.filter((row) => row.senderPays != null);
+    assert.equal(known[0].id, 'lemfi');
+    assert.equal(known[0].senderPays, 500);
+    assert.ok(known[0].senderPays < byId(mobile, 'wu').senderPays);
+    assert.ok(byId(mobile, 'wu').senderPays < byId(mobile, 'om').senderPays);
+    assert.equal(known[known.length - 1].id, 'om');
+  });
+
   it('matches €100 verified receives and Western Union fee ladder', () => {
     const bank = rank('EUR', 100, 'bank', 'debit');
     const cash = rank('EUR', 100, 'cash', 'debit');
@@ -163,16 +173,38 @@ describe('unverified providers', () => {
   });
 });
 
+describe('estimates and amount limits', () => {
+  it('marks sampled amounts as exact and other amounts as estimates', () => {
+    assert.equal(byId(rank('USD', 500, 'mobile', 'bank'), 'wu').estimated, false);
+    assert.equal(byId(rank('USD', 200, 'mobile', 'bank'), 'wu').estimated, true);
+  });
+
+  it('keeps Orange Money unavailable above its published maximum', () => {
+    const missing = calc.unavailableQuotes(data, { corridor: 'EUR', amount: 980, payout: 'mobile', payment: 'debit' });
+    assert.equal(missing.some((row) => row.id === 'om' && row.reason === 'over_max'), true);
+    assert.equal(byId(rank('EUR', 980, 'mobile', 'debit'), 'om'), undefined);
+  });
+});
+
 describe('site copy constraints', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
   it('labels currency FCFA and never XOF', () => {
     assert.equal(/\bXOF\b/.test(html), false);
     assert.match(html, /FCFA/);
   });
-  it('does not mention forbidden topics', () => {
-    assert.equal(/sukuk/i.test(html), false);
-    assert.equal(/yobal/i.test(html), false);
-    assert.equal(/investis/i.test(html), false);
+  it('restores the existing unrelated site sections', () => {
+    assert.match(html, /Sukuk SovereignSene/);
+    assert.match(html, /Yobal/);
+    assert.match(html, /id="cnyWrap"/);
+    assert.match(html, /id="chartWrap"/);
+    assert.match(html, /id="sukukModal"/);
+    assert.match(html, /C'est quoi, un Sukuk/);
+    assert.match(html, /C'est quoi Yobal/);
+  });
+  it('does not expose internal scrape or file details in visitor copy', () => {
+    const publicText = html + '\n' + JSON.stringify(data.unverified) + '\n' + (app.match(/footerManual: '[^']+'/g) || []).join('\n') + '\n' + (app.match(/unverifiedLead: '[^']+'/g) || []).join('\n');
+    assert.equal(/Cloudflare|captcha|autorisation|authorization error|data\/providers\.json|sans montant inventé|no invented amount/i.test(publicText), false);
   });
   it('shows the accurate verification date', () => {
     assert.match(html, /27 Déc 2026|Dec 27, 2026|verifiedAt/);

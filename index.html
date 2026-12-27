@@ -126,6 +126,11 @@
   .sov .micro{color:var(--acid)}
   .sov-num{font-family:'Space Mono',monospace;font-size:clamp(2rem,9vw,2.8rem);font-weight:700;color:var(--acid);letter-spacing:-.03em;margin-top:8px}
   .sov p{font-size:14px;line-height:1.5;margin-top:8px;color:#cfd6cc}
+  .sov .impact{color:var(--gold);font-weight:700}
+  .sov .sukuk-line{margin-top:14px;padding-top:12px;border-top:2px dashed #3a453b;font-size:13.5px}
+  .sov .sukuk-line b{color:var(--acid)}
+  .sov a{display:inline-block;margin-top:10px;background:var(--acid);color:var(--ink);padding:9px 16px;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none;border:2px solid var(--acid)}
+  .sov a:active{transform:translate(1px,1px)}
 
   .chartbox svg{width:100%;height:auto;display:block}
   .chart-meta{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10.5px;color:var(--grey);margin-top:8px}
@@ -137,6 +142,12 @@
   .poll-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   .pbar{height:10px;background:#e4ddcd;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin:4px 0 12px}
   .pfill{height:100%;background:var(--green)}
+
+  .yobal{background:#111827;color:#fff;padding:22px;border-radius:4px;margin-top:32px;text-align:center;border:2px solid var(--ink);box-shadow:var(--shadow)}
+  .yobal h3{font-size:19px;font-weight:700;color:#10b981;font-family:'Space Grotesk',sans-serif}
+  .yobal p{font-size:14px;margin:10px 0 16px;color:#9ca3af;line-height:1.5}
+  .yobal a{display:inline-block;background:#10b981;color:#111827;padding:12px 24px;text-decoration:none;font-weight:700;border-radius:4px;border:2px solid #10b981;font-family:'Space Grotesk',sans-serif}
+  .yobal a:active{transform:translate(1px,1px)}
 
   .consulat{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:13px 16px;text-decoration:none;box-shadow:var(--shadow)}
   .consulat p{font-size:13.5px;font-weight:700}
@@ -203,6 +214,7 @@
     <div class="badge-halal" data-i18n="halal">✓ CONFORME AUX PRINCIPES HALAL</div>
     <h1 class="display"><span data-i18n="h1a">Le taux est fixe.</span><br/><span class="marker" data-i18n="h1b">Les frais sont du vol.</span></h1>
     <p class="sub" data-i18n="sub">Compare ce que ta famille reçoit en FCFA, et ce que tu paies au total. EUR et USD vers le Sénégal.</p>
+    <p class="sub">Compare les frais de transfert en 2 secondes et investis le reste dans des actifs 100% Halal au Sénégal.</p>
   </header>
 
   <div class="ticker" aria-hidden="true">
@@ -227,10 +239,11 @@
       <div id="panelSend">
         <div class="amount-big">
           <span id="curSym">€</span>
-          <input id="amountInput" type="number" value="100" min="10" max="1000" oninput="setAmount(this.value)"/>
+          <input id="amountInput" type="number" value="100" min="10" oninput="setAmount(this.value)"/>
         </div>
         <div class="fcfa-equivalent" id="liveFcfaEquiv">≈ 65 596 FCFA</div>
-        <input id="slider" type="range" min="10" max="1000" step="10" value="100" oninput="setAmount(this.value)"/>
+        <p class="op-note" id="amountNotice" style="text-align:center;margin-bottom:8px"></p>
+        <input id="slider" type="range" min="10" max="1000" step="10" value="100" oninput="setAmount(this.value, true)"/>
         <div class="quick" id="quick"></div>
       </div>
 
@@ -325,18 +338,23 @@
 
   <section>
     <p class="micro" style="margin-bottom:8px" data-i18n="unverifiedTitle">Prestataires non vérifiés</p>
-    <p class="op-note" style="margin-bottom:10px" data-i18n="unverifiedLead">Ces prestataires restent visibles, sans montant inventé et hors classement.</p>
+    <p class="op-note" style="margin-bottom:10px" data-i18n="unverifiedLead">Ces prestataires restent visibles, hors classement, faute de devis public confirmé.</p>
     <div id="unverifiedCards"></div>
   </section>
 
   <section class="sov" id="sovSection">
-    <p class="micro">04 · Écart sur cet envoi</p>
+    <p class="micro">04 · Ta contribution souveraine</p>
     <div class="sov-num" id="sovNum">—</div>
     <p id="sovText">—</p>
+    <p class="sukuk-line">Et si tu gardais ça ? <b>Les Sukuk SovereignSene arrivent</b> : ton épargne adossée à des actifs réels au Sénégal. Zéro riba, dëgg-dëgg.</p>
+    <a href="#" onclick="openModal('sukukModal');return false;">Être prévenu →</a>
   </section>
 
   <section id="chartWrap" class="hidden">
-    <p class="micro" style="margin-bottom:8px">05 · Marché USD · 7 jours</p>
+    <p class="micro" style="margin-bottom:8px">05 · Le taux en direct</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button class="chip rng active" data-r="7d" onclick="setRange('7d')">7 JOURS</button>
+    </div>
     <div class="card chartbox">
       <svg id="spark" viewBox="0 0 320 96" preserveAspectRatio="none" role="img" aria-label="courbe 7 jours"></svg>
       <div class="chart-meta"><span id="chMin">—</span><span id="chNow">—</span><span id="chMax">—</span></div>
@@ -349,6 +367,15 @@
       <p class="micro" style="color:var(--acid)">Taux fixe · ancrage FCFA</p>
       <div class="big">655,957 FCFA/€</div>
       <p>Ancré à l'euro depuis 1999 (655,957 FCFA). Le taux officiel ne bouge pas ; les taux et frais des opérateurs, si.</p>
+    </div>
+  </section>
+
+  <section id="cnyWrap" class="hidden">
+    <p class="micro" style="margin-bottom:8px">05 · Mode commerce · Guangzhou · Yiwu</p>
+    <div class="fixedbox">
+      <p class="micro" style="color:var(--acid)">🇨🇳 Combien coûte ta commande en FCFA ?</p>
+      <div class="big" id="cnyBig">—</div>
+      <p>Ton fournisseur veut des CNY. Entre le montant en haut, SovereignSene te donne le coût réel et le meilleur canal pour payer — sans te faire border par le changeur du marché.</p>
     </div>
   </section>
 
@@ -368,6 +395,30 @@
       <span class="arr">→</span>
     </a>
   </section>
+
+  <div class="modal-bg" id="sukukModal" onclick="if(event.target===this)closeModal('sukukModal')">
+    <div class="modal">
+      <button class="modal-x" onclick="closeModal('sukukModal')" aria-label="Fermer">×</button>
+      <p class="micro">Zéro riba · adossé à des actifs réels</p>
+      <h3>Sukuk SovereignSene</h3>
+      <div class="body">Ton épargne, adossée à des actifs réels au Sénégal — énergie solaire, commerce de quartier. Pas d'intérêt (riba) : tu touches une part du <b>vrai profit</b> que l'actif génère. Si l'actif ne gagne rien, tu ne gagnes rien. Dëgg-dëgg, pas de promesse magique.</div>
+      <p class="micro" style="margin-top:16px">Être prévenu au lancement</p>
+      <form id="waitlistFormModal" onsubmit="submitFeeAlert(event, 'Modal')" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <input id="waitlistPhoneModal" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ex: +33 6 12 34 56 78" required style="flex:1;padding:12px;border:2px solid var(--ink);border-radius:4px;min-width:180px;font-family:'Space Mono',monospace;font-size:14px;background:#fff">
+        <input type="hidden" name="email" value="modal@sovereignsene.com">
+        <input type="hidden" name="lang" value="fr">
+        <input type="hidden" name="consent" value="yes">
+        <button type="submit" style="background:var(--deep);color:#fff;padding:12px 20px;border:2px solid var(--ink);border-radius:4px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif">Rejoindre</button>
+      </form>
+      <p id="waitlistOkModal" style="display:none;color:var(--green);font-size:13px;font-weight:700;margin:10px 0 0">✓ Inscrit. On te prévient sur WhatsApp au lancement.</p>
+    </div>
+  </div>
+
+  <div class="yobal">
+    <h3 style="margin-top: 0; font-size: 20px; font-weight: bold; color: #10b981;">Tu envoies de l'argent pour une boutique ?</h3>
+    <p style="font-size: 14px; margin-bottom: 16px; color: #9ca3af;">Arrête de payer les intermédiaires de Tilène. Découvre le réseau <strong>Yobal</strong> : approvisionnement direct usine et énergie solaire pour les boutiques de quartier à Dakar.</p>
+    <a href="https://wa.me/221770000000">Découvrir Yobal sur WhatsApp</a>
+  </div>
 
   <div class="modal-bg" id="goldModal" onclick="if(event.target===this)closeModal('goldModal')">
     <div class="modal">
@@ -413,11 +464,19 @@
       <summary data-i18n="faq5q">Le taux va changer demain ?</summary>
       <div class="a" id="faqRateAnswer"></div>
     </details>
+    <details>
+      <summary>C'est quoi, un Sukuk ?</summary>
+      <div class="a">Un Sukuk, c'est un titre d'investissement halal : pas d'intérêt (riba), pas de dette. Ton argent est adossé à un actif réel (solaire, commerce, logement) et tu touches une part du profit que cet actif génère. Si l'actif ne gagne rien, tu ne gagnes rien. Dëgg-dëgg, pas de promesse magique.</div>
+    </details>
+    <details>
+      <summary>C'est quoi Yobal ?</summary>
+      <div class="a">Le business physique de l'équipe à Dakar : des boxes solaires pour les boutiques de quartier et de l'approvisionnement direct usine. Moins d'intermédiaires = moins de frais = plus de marge pour la boutique. C'est aussi ça, la souveraineté.</div>
+    </details>
   </section>
 
   <footer>
     <p class="sig">SovereignSene — fait main, entre Dakar & Paris.</p>
-    <p><span data-i18n="footer">Taux prestataires mis à jour régulièrement, avec méthodologie. Ce ne sont pas des conseils financiers.</span><br/>© <span id="yr"></span> SovereignSene · <span data-i18n="footerManual">data/providers.json</span></p>
+    <p><span data-i18n="footer">Taux prestataires mis à jour régulièrement, avec méthodologie. Ce ne sont pas des conseils financiers.</span><br/>© <span id="yr"></span> SovereignSene · <span data-i18n="footerManual">taux mis à jour régulièrement</span></p>
   </footer>
 
 </main>
